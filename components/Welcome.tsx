@@ -22,7 +22,7 @@ export default function Welcome({ message }: { message?: string }) {
       if (e) throw e;
       // The browser now leaves for Google; keep the button disabled.
     } catch {
-      setError("We could not start Google sign-in. Please check your internet and try again.");
+      setError("We couldn't reach Google just now. Please check your internet and tap the button again.");
       setBusy(false);
     }
   }
@@ -37,6 +37,19 @@ export default function Welcome({ message }: { message?: string }) {
           Tell Divae about your day, the stress, the things you can&apos;t say at work. She listens, remembers what matters
           to you, and never talks over you.
         </p>
+
+        <div
+          className="card"
+          role="img"
+          aria-label="A peek at a chat. You say: Long day. I can't switch off. Divae replies: That sounds exhausting. Tell me about it. I'm not going anywhere."
+          style={{ marginTop: "1rem", width: "100%", maxWidth: 460, textAlign: "left" }}
+        >
+          <p className="small muted" style={{ marginBottom: "0.5rem" }} aria-hidden="true">A peek at a chat</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }} aria-hidden="true">
+            <div className="bubble user">Long day. I can&apos;t switch off.</div>
+            <div className="bubble assistant">That sounds exhausting. Tell me about it. I&apos;m not going anywhere.</div>
+          </div>
+        </div>
 
         {error ? <Notice kind="error">{error}</Notice> : null}
 

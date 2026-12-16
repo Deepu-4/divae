@@ -37,7 +37,7 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
       track("Onboarding Completed");
       ctx.go("/chat");
     } catch {
-      setError("We could not save that. Please try again.");
+      setError("We couldn't save that just now. Please try again in a moment.");
       setBusy(false);
     }
   }

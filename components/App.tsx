@@ -124,7 +124,8 @@ export default function App() {
           .then(() => undefined, () => undefined);
       } catch (e) {
         if (cancelled) return;
-        setLoadError(e instanceof Error ? e.message : "Something went wrong.");
+        console.error(e);
+        setLoadError("We couldn't open your account just now. Please refresh the page and try again.");
         setStatus("error");
       }
     })();
@@ -207,7 +208,7 @@ export default function App() {
       <main className="page">
         <div className="center center-left">
           <h1 className="brand">DIVAE</h1>
-          <Notice kind="error">{loadError || "We could not load your account."}</Notice>
+          <Notice kind="error">{loadError || "We couldn't open your account just now. Please refresh the page and try again."}</Notice>
           <div className="row">
             <button className="btn" onClick={() => setReloadTick((n) => n + 1)}>
               Try again

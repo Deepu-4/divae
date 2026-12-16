@@ -403,7 +403,7 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
       setMicOn(true);
     } catch {
       wantMicRef.current = false;
-      setNotice({ kind: "error", text: "Could not start the microphone. Please try again." });
+      setNotice({ kind: "error", text: "We couldn't reach your microphone. Please allow microphone access in your browser, or just type instead." });
     }
   }
 

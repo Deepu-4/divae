@@ -20,7 +20,7 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
       await ctx.saveProfile(patch);
       setInfo(okText);
     } catch {
-      setError("We could not save that. Please try again.");
+      setError("We couldn't save that just now. Please try again in a moment.");
     } finally {
       setBusy(false);
     }
