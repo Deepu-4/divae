@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { track } from "@/lib/analytics";
-import { TAGLINE } from "@/lib/config";
+import { TAGLINE, TRIAL_DAYS_LABEL } from "@/lib/config";
 import { GoogleMark, Notice } from "./ui";
 
 export default function Welcome({ message }: { message?: string }) {
@@ -45,6 +45,10 @@ export default function Welcome({ message }: { message?: string }) {
           {busy ? "Opening Google…" : "Continue with Google"}
         </button>
 
+        <p className="small muted" style={{ marginTop: "0.8rem", marginBottom: 0 }}>
+          New here? Continue with Google to start your {TRIAL_DAYS_LABEL}-day free trial.
+        </p>
+
         <div className="card" style={{ marginTop: "2rem", textAlign: "left", maxWidth: 460 }}>
           <p style={{ marginBottom: "0.4rem" }}>
             <strong>Before you start</strong>
@@ -53,7 +57,8 @@ export default function Welcome({ message }: { message?: string }) {
             Divae is an AI, not a doctor or a therapist. She can&apos;t diagnose or treat anything.
           </p>
           <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            You need to be 18 or older. Your chats stay private to your account, and you can delete them whenever you like.
+            You need to be 18 or older. Your chats stay private to your account. You decide what Divae remembers: ask her
+            to forget anything, and you can delete your chats whenever you like.
           </p>
           <p className="small muted" style={{ marginBottom: 0 }}>
             In an emergency, call 112. If you want someone to talk to in India, Tele-MANAS is free on 14416.
