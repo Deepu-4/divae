@@ -57,6 +57,9 @@ export default function Welcome({ message }: { message?: string }) {
           <p className="small muted" style={{ marginBottom: 0 }}>
             If you are in danger, call 112. For emotional support in India, Tele-MANAS is free on 14416.
           </p>
+          <p className="small muted" style={{ marginTop: "0.6rem", marginBottom: 0 }}>
+            <a href="/privacy">Privacy policy</a>
+          </p>
         </div>
       </div>
     </main>
