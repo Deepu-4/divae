@@ -192,7 +192,8 @@ export default function App() {
     return (
       <main className="page">
         <div className="center">
-          <div className="brand logo-big">DIVAE</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mark.png" alt="DIVAE" width={72} height={72} />
           <Spinner label="Just a moment…" />
         </div>
       </main>

@@ -4,9 +4,9 @@
   --ink: #2b2230;
   --muted: #6f6577;
   --line: #eadfd6;
-  --brand: #7a3e8e;
+  --brand: #5a1b55;
   --brand-ink: #ffffff;
-  --brand-soft: #f1e4f5;
+  --brand-soft: #f3e6f1;
   --warm: #fff1e6;
   --danger: #b3261e;
   --ok: #2e7d4f;
@@ -36,6 +36,7 @@ button { font: inherit; cursor: pointer; }
 
 .brand { font-weight: 800; letter-spacing: 0.12em; color: var(--brand); }
 .logo-big { font-size: 2.6rem; }
+.brand-row { display: inline-flex; align-items: center; gap: 0.45rem; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; margin-bottom: 1rem; }
 .card.warm { background: var(--warm); }

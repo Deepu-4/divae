@@ -30,7 +30,8 @@ export default function Welcome({ message }: { message?: string }) {
   return (
     <main className="page">
       <div className="center">
-        <div className="brand logo-big">DIVAE</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="DIVAE" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
         <h1 style={{ marginTop: "0.5rem" }}>{TAGLINE}</h1>
         <p className="muted" style={{ maxWidth: 460 }}>
           A private space to talk about your day, your stress and what is on your mind, like talking to a best friend who

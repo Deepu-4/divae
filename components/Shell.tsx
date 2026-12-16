@@ -13,7 +13,11 @@ export default function Shell({ section, children }: { section: string; children
   return (
     <div className="page">
       <nav className="nav" aria-label="Main">
-        <span className="brand">DIVAE</span>
+        <span className="brand brand-row">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/mark.png" alt="" width={28} height={28} aria-hidden="true" />
+          DIVAE
+        </span>
         {LINKS.map((l) => (
           <a key={l.key} href={l.href} className={active === l.key ? "active" : ""} aria-current={active === l.key ? "page" : undefined}>
             {l.label}
