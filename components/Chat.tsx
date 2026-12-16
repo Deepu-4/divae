@@ -11,6 +11,7 @@ import {
 import { track } from "@/lib/analytics";
 import { LANGUAGES, MAX_MESSAGE_CHARS, REPLY_DEBOUNCE_MS, TYPING_IDLE_MS, UUID_RE } from "@/lib/config";
 import { makeTitle } from "@/lib/messages";
+import { pickVoice } from "@/lib/voice";
 import type { Chat as ChatT, ChatMode, Message } from "@/lib/types";
 import type { AppCtx } from "./ctx";
 import FeedbackModal from "./Feedback";
@@ -113,13 +114,14 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
         const synth = window.speechSynthesis;
         const voices = synth.getVoices();
         const prefix = speechLang.slice(0, 2).toLowerCase();
-        const match = voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+        const match = pickVoice(voices, speechLang);
         // If this language has no voice on her device, stay silent rather than mispronounce.
         if (!match && prefix !== "en") return;
         const u = new SpeechSynthesisUtterance(text);
         u.lang = speechLang;
         if (match) u.voice = match;
-        u.rate = 0.97;
+        u.rate = 0.96;
+        u.pitch = 1.05;
         synth.cancel();
         synth.speak(u);
       } catch {

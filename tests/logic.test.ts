@@ -3,6 +3,7 @@ import { detectConcern, mentionsBodyChanges } from "../lib/safety";
 import { detectForget } from "../lib/forget";
 import { normalizeTurns, makeTitle, parseMemoryFacts } from "../lib/messages";
 import { buildSystemPrompt } from "../lib/prompt";
+import { pickVoice } from "../lib/voice";
 
 describe("safety", () => {
   it("catches self-harm in English", () => {
@@ -112,5 +113,32 @@ describe("prompt", () => {
   it("adds wrap-up and health notes", () => {
     expect(buildSystemPrompt({ ...base, wrapUp: true })).toContain("WRAP-UP");
     expect(buildSystemPrompt({ ...base, healthNote: true })).toContain("doctor is the right person");
+  });
+});
+
+describe("persona", () => {
+  const base = { name: "", language: "en" as const, mode: "open" as const, memories: [], wrapUp: false, healthNote: false, voice: false };
+  it("speaks as a woman, stays honest about being an AI, and invents no human life", () => {
+    const p = buildSystemPrompt(base);
+    expect(p).toContain("warm woman friend");
+    expect(p).toContain("You are an AI");
+    expect(p).toContain("never claim to be a human");
+    expect(p).toContain("Never invent a human life");
+    expect(p).toContain("Never use bullet points");
+  });
+});
+
+describe("voice picker", () => {
+  const v = (name: string, lang: string) => ({ name, lang });
+  it("prefers a female voice in the right language", () => {
+    const list = [v("Microsoft David", "en-US"), v("Microsoft Zira", "en-US"), v("Google हिन्दी", "hi-IN")];
+    expect(pickVoice(list, "en-IN")?.name).toBe("Microsoft Zira");
+    expect(pickVoice(list, "hi-IN")?.name).toBe("Google हिन्दी");
+  });
+  it("avoids a male-only choice when a neutral one exists and returns null when the language is missing", () => {
+    const list = [v("Rishi", "en-IN"), v("English India", "en-IN")];
+    expect(pickVoice(list, "en-IN")?.name).toBe("English India");
+    expect(pickVoice(list, "te-IN")).toBeNull();
+    expect(pickVoice([], "en-IN")).toBeNull();
   });
 });
