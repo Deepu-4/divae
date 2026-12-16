@@ -1,7 +1,7 @@
 import type { LanguageCode } from "./types";
 
 export const APP_NAME = "DIVAE";
-export const TAGLINE = "Your companion to feel heard and move forward.";
+export const TAGLINE = "Someone to talk to at the end of a long day.";
 
 // Display text only. The real plan rules (trial length, daily limits) live in
 // supabase/schema.sql so they cannot be changed from the browser.

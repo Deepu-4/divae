@@ -16,7 +16,7 @@ export default function Shell({ section, children }: { section: string; children
         <span className="brand brand-row">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/mark.png" alt="" width={28} height={28} aria-hidden="true" />
-          DIVAE
+          Divae
         </span>
         {LINKS.map((l) => (
           <a key={l.key} href={l.href} className={active === l.key ? "active" : ""} aria-current={active === l.key ? "page" : undefined}>

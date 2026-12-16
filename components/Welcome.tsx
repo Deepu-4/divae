@@ -34,8 +34,8 @@ export default function Welcome({ message }: { message?: string }) {
         <img src="/logo.png" alt="DIVAE" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
         <h1 style={{ marginTop: "0.5rem" }}>{TAGLINE}</h1>
         <p className="muted" style={{ maxWidth: 460 }}>
-          A private space to talk about your day, your stress and what is on your mind, like talking to a best friend who
-          remembers you and never interrupts.
+          Tell Divae about your day, the stress, the things you can&apos;t say at work. She listens, remembers what matters
+          to you, and never talks over you.
         </p>
 
         {error ? <Notice kind="error">{error}</Notice> : null}
@@ -47,16 +47,16 @@ export default function Welcome({ message }: { message?: string }) {
 
         <div className="card" style={{ marginTop: "2rem", textAlign: "left", maxWidth: 460 }}>
           <p style={{ marginBottom: "0.4rem" }}>
-            <strong>Good to know</strong>
+            <strong>Before you start</strong>
           </p>
           <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            DIVAE is an AI, not a doctor or a therapist. It cannot diagnose or treat anything.
+            Divae is an AI, not a doctor or a therapist. She can&apos;t diagnose or treat anything.
           </p>
           <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            For adults aged 18 and above. Your chats are private to your account, and you can delete them at any time.
+            You need to be 18 or older. Your chats stay private to your account, and you can delete them whenever you like.
           </p>
           <p className="small muted" style={{ marginBottom: 0 }}>
-            If you are in danger, call 112. For emotional support in India, Tele-MANAS is free on 14416.
+            In an emergency, call 112. If you want someone to talk to in India, Tele-MANAS is free on 14416.
           </p>
           <p className="small muted" style={{ marginTop: "0.6rem", marginBottom: 0 }}>
             <a href="/privacy">Privacy policy</a>
