@@ -39,9 +39,34 @@ export const HELPLINES = {
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// "Our Team" section on the public landing page. Add real people here and they
-// will appear automatically, for example:
-//   { name: "Asha Rao", role: "Founder & product", note: "One line about her." }
-// While this list is empty the section shows a short, honest note instead.
-export const TEAM_MEMBERS: { name: string; role: string; note?: string }[] = [];
+// "Our Team" section on the public landing page. To add or change a person, edit
+// this list. A photo is optional: save it in public/team/ (for example
+// public/team/deepthi.jpg) and add  photo: "/team/deepthi.jpg"  to that person.
+export const TEAM_MEMBERS: {
+  name: string;
+  role: string;
+  credentials?: string;
+  bio?: string;
+  photo?: string;
+  links?: { label: string; url: string }[];
+}[] = [
+  {
+    name: "B Lakshmi Deepthi",
+    role: "Founder",
+    bio: "B Lakshmi Deepthi is a professional with over 12 years of experience in technology, customer experience and leading teams. Over the years she has seen how often women carry emotional stress, responsibilities and unspoken feelings without anyone they can comfortably talk to. She built Divae on a simple belief: every woman deserves a safe, judgment-free space where she feels heard, understood and supported, and never alone.",
+  },
+  {
+    name: "Beulah Pradeep",
+    role: "Counseling Psychologist",
+    credentials: "M.A. (Psychology), M.Ed",
+    bio: "Beulah is a psychologist and therapy practitioner. She hosts the YouTube channel \u201cLet Her Speak with Beulah\u201d.",
+  },
+];
 export const PROJECT_URL = "https://github.com/Deepu-4/divae";
+
+// Shown in the red-flag safety card, after the helplines.
+export const PSYCHOLOGIST = {
+  name: "Beulah Pradeep",
+  qualification: "M.A. (Psychology), M.Ed",
+  email: "beulah.pradeep7477@gmail.com",
+};

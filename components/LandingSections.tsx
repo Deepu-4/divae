@@ -167,16 +167,32 @@ export function Team() {
     <section id="team" className="lp-section" aria-labelledby="team-h">
       <div className="lp-wrap">
         <p className="lp-eyebrow">Our team</p>
-        <h2 id="team-h" className="lp-h2">Built carefully, in the open</h2>
+        <h2 id="team-h" className="lp-h2">The people behind Divae</h2>
         {TEAM_MEMBERS.length ? (
-          <div className="lp-grid">
+          <div className="lp-grid lp-team">
             {TEAM_MEMBERS.map((m) => (
-              <div key={m.name} className="lp-card lp-person">
-                <span className="lp-avatar" aria-hidden="true">{m.name.trim().charAt(0).toUpperCase()}</span>
+              <article key={m.name} className="lp-card lp-person">
+                {m.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="lp-photo-round" src={m.photo} alt={m.name} width={96} height={96} />
+                ) : (
+                  <span className="lp-avatar" aria-hidden="true">{m.name.trim().charAt(0).toUpperCase()}</span>
+                )}
+                <p className="lp-role">{m.role}</p>
                 <h3>{m.name}</h3>
-                <p className="small" style={{ color: "var(--brand)", fontWeight: 600 }}>{m.role}</p>
-                {m.note ? <p className="muted">{m.note}</p> : null}
-              </div>
+                {m.credentials ? <p className="small lp-cred">{m.credentials}</p> : null}
+                {m.bio ? <p className="muted">{m.bio}</p> : null}
+                {m.links?.length ? (
+                  <p className="small" style={{ marginBottom: 0 }}>
+                    {m.links.map((l, i) => (
+                      <span key={l.url}>
+                        {i ? " \u00b7 " : ""}
+                        <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
+              </article>
             ))}
           </div>
         ) : (

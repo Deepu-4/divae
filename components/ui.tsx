@@ -1,5 +1,5 @@
 "use client";
-import { HELPLINES } from "@/lib/config";
+import { HELPLINES, PSYCHOLOGIST } from "@/lib/config";
 
 export function Spinner({ label }: { label?: string }) {
   return (
@@ -33,8 +33,20 @@ export function SafetyCard() {
           {HELPLINES.women.number} · {HELPLINES.women.name}
         </a>
       </div>
+      <div className="safety-psych">
+        <p className="small" style={{ marginBottom: "0.3rem" }}>
+          <strong>If you would like to talk to a psychologist</strong>
+        </p>
+        <p className="small muted" style={{ marginBottom: "0.4rem" }}>
+          You can write to {PSYCHOLOGIST.name} ({PSYCHOLOGIST.qualification}), an independent professional who is happy to
+          hear from women using Divae.
+        </p>
+        <a className="callbtn" href={`mailto:${PSYCHOLOGIST.email}`}>
+          Email {PSYCHOLOGIST.name}
+        </a>
+      </div>
       <p className="small muted" style={{ marginTop: "0.6rem", marginBottom: 0 }}>
-        Divae is an AI and cannot replace a person who can be with you.
+        Divae is an AI and cannot replace a person who can be with you. Divae cannot see your emails or messages to her.
       </p>
     </div>
   );
