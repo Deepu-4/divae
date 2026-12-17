@@ -2,8 +2,11 @@
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { track } from "@/lib/analytics";
-import { TAGLINE, TAGLINE_SUB, TRIAL_DAYS_LABEL } from "@/lib/config";
-import { GoogleMark, Notice } from "./ui";
+import { TRIAL_DAYS_LABEL } from "@/lib/config";
+import { Notice } from "./ui";
+import { IconArrow, IconChat, IconLeaf, IconLock, IconMemory, IconSpark } from "./icons";
+import LandingNav from "./LandingNav";
+import { About, BeforeYouStart, ClosingCta, Features, HowItWorks, PrivacySection, Team } from "./LandingSections";
 
 export default function Welcome({ message }: { message?: string }) {
   const [busy, setBusy] = useState(false);
@@ -27,61 +30,95 @@ export default function Welcome({ message }: { message?: string }) {
     }
   }
 
+  const ctaLabel = `Get Started \u2013 ${TRIAL_DAYS_LABEL} Day Free Trial`;
+
+  // Display-only floating phrases in the hero picture.
+  const bubbles = [
+    { text: "Overthinking again?", icon: <IconChat size={16} /> },
+    { text: "Feeling stressed?", icon: <IconLeaf size={16} /> },
+    { text: "Need to vent?", icon: <IconMemory size={16} /> },
+    { text: "Or just want to talk?", icon: <IconChat size={16} /> },
+  ];
+
+  // Short, accurate trust notes. Details are in the Privacy section below.
+  const trust = [
+    { icon: <IconLock size={22} />, label: "Private to you" },
+    { icon: <IconSpark size={22} />, label: "Non-judgmental" },
+    { icon: <IconMemory size={22} />, label: "Ready when you are" },
+  ];
+
   return (
-    <main className="page">
-      <div className="center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="Divae" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
-        <h1 style={{ marginTop: "0.5rem", marginBottom: "0.5rem" }}>{TAGLINE}</h1>
-        <p className="tagline-sub">{TAGLINE_SUB}</p>
-        <p className="muted" style={{ maxWidth: 460 }}>
-          Tell Divae about your day — the little joys, the workplace stress, and everything you wish you could say but
-          can&apos;t. She listens without judgment, remembers what matters to you, and gives you the space to be heard.
-        </p>
+    <div className="lp" id="top">
+      <LandingNav onGetStarted={signIn} busy={busy} />
 
-        <div
-          className="card"
-          role="img"
-          aria-label="A peek at a chat. You say: Long day. I can't switch off. Divae replies: That sounds exhausting. Tell me about it. I'm not going anywhere."
-          style={{ marginTop: "1rem", width: "100%", maxWidth: 460, textAlign: "left" }}
-        >
-          <p className="small muted" style={{ marginBottom: "0.5rem" }} aria-hidden="true">A peek at a chat</p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }} aria-hidden="true">
-            <div className="bubble user">Long day. I can&apos;t switch off.</div>
-            <div className="bubble assistant">That sounds exhausting. Tell me about it. I&apos;m not going anywhere.</div>
+      <main id="lp-main" tabIndex={-1}>
+        <section className="lp-hero" aria-labelledby="hero-h">
+          <div className="lp-hero-copy">
+            <h1 id="hero-h">
+              Your <span className="lp-em">friend.</span>
+              <br />
+              Your{" "}
+              <span className="lp-em lp-underlined">
+                space.
+                <svg className="lp-squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M3 9 C 40 2, 90 2, 130 7 S 180 10, 197 4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h1>
+            <p className="lp-lead">
+              A safe, private and understanding companion for your thoughts, feelings and everyday life.
+            </p>
+
+            {error ? <Notice kind="error">{error}</Notice> : null}
+
+            <button className="btn lp-cta" onClick={signIn} disabled={busy}>
+              {busy ? "Opening Google\u2026" : ctaLabel}
+              {busy ? null : <IconArrow />}
+            </button>
+            <p className="small muted lp-cta-note">
+              Sign in with Google. For adults 18+. Divae is an AI companion, not a doctor or therapist.
+            </p>
+
+            <ul className="lp-trust" aria-label="What to expect">
+              {trust.map((t) => (
+                <li key={t.label}>
+                  <span className="lp-trust-ico" aria-hidden="true">{t.icon}</span>
+                  <span>{t.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        {error ? <Notice kind="error">{error}</Notice> : null}
+          <div className="lp-visual" aria-hidden="true">
+            <div className="lp-frame">
+              {/* Fallback panel, always underneath. */}
+              <div className="lp-frame-bg">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/mark.png" alt="" width={160} height={160} />
+              </div>
+              {/* Add the hero photo at public/hero.jpg and it covers the fallback panel. */}
+              <div className="lp-photo" />
+            </div>
+            <ul className="lp-bubbles">
+              {bubbles.map((b, i) => (
+                <li key={b.text} className={`lp-bubble b${i + 1}`}>
+                  <span className="lp-bubble-ico">{b.icon}</span>
+                  {b.text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-        <button className="btn google" onClick={signIn} disabled={busy} style={{ marginTop: "1rem" }}>
-          <GoogleMark />
-          {busy ? "Opening Google…" : "Continue with Google"}
-        </button>
+        <HowItWorks />
+        <Features />
+        <PrivacySection />
+        <About />
+        <Team />
+        <ClosingCta onGetStarted={signIn} busy={busy} />
+      </main>
 
-        <p className="small muted" style={{ marginTop: "0.8rem", marginBottom: 0 }}>
-          Your journey with Divae starts here. Enjoy {TRIAL_DAYS_LABEL} days free!
-        </p>
-
-        <div className="card" style={{ marginTop: "2rem", textAlign: "left", maxWidth: 460 }}>
-          <p style={{ marginBottom: "0.4rem" }}>
-            <strong>Before you start</strong>
-          </p>
-          <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            Divae is an AI, not a doctor or a therapist. She can&apos;t diagnose or treat anything.
-          </p>
-          <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            You need to be 18 or older. Your chats stay private to your account. You decide what Divae remembers: ask her
-            to forget anything, and you can delete your chats whenever you like.
-          </p>
-          <p className="small muted" style={{ marginBottom: 0 }}>
-            In an emergency, call 112. If you want someone to talk to in India, Tele-MANAS is free on 14416.
-          </p>
-          <p className="small muted" style={{ marginTop: "0.6rem", marginBottom: 0 }}>
-            <a href="/privacy">Privacy policy</a>
-          </p>
-        </div>
-      </div>
-    </main>
+      <BeforeYouStart />
+    </div>
   );
 }

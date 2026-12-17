@@ -34,3 +34,32 @@ export const IconStop = ({ size = 20 }: P) => (
 export const IconSend = ({ size = 20 }: P) => (
   <svg {...base(size)}><path d="M12 19V5" /><path d="m5.5 11.5 6.5-6.5 6.5 6.5" /></svg>
 );
+
+// Landing page icons
+export const IconLock = ({ size = 22 }: P) => (
+  <svg {...base(size)}><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>
+);
+export const IconLeaf = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" /><path d="M5 19c2-4 5-7 9-9" /></svg>
+);
+export const IconSpark = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /><path d="m6.3 6.3 2.4 2.4M15.3 15.3l2.4 2.4M17.7 6.3l-2.4 2.4M8.7 15.3l-2.4 2.4" /></svg>
+);
+export const IconGlobe = ({ size = 22 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.600-2.600-3.800-5.600-3.800-9S9.4 5.6 12 3Z" /></svg>
+);
+export const IconShield = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9.5 4-1.9 7-5.1 7-9.5V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+);
+export const IconEar = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M7 9a5 5 0 0 1 10 0c0 2.500-1.5 3.500-2.5 4.5S13.5 15 13.5 16.5a2.5 2.5 0 0 1-5 0" /><path d="M10 9a2 2 0 0 1 4 0" /></svg>
+);
+export const IconMenu = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+);
+export const IconClose = ({ size = 24 }: P) => (
+  <svg {...base(size)}><path d="M6 6l12 12M18 6 6 18" /></svg>
+);
+export const IconArrow = ({ size = 18 }: P) => (
+  <svg {...base(size)}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+);

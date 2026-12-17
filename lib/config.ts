@@ -38,3 +38,10 @@ export const HELPLINES = {
 };
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// "Our Team" section on the public landing page. Add real people here and they
+// will appear automatically, for example:
+//   { name: "Asha Rao", role: "Founder & product", note: "One line about her." }
+// While this list is empty the section shows a short, honest note instead.
+export const TEAM_MEMBERS: { name: string; role: string; note?: string }[] = [];
+export const PROJECT_URL = "https://github.com/Deepu-4/divae";
