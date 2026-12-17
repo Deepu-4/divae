@@ -55,6 +55,7 @@ export const TEAM_MEMBERS: {
     role: "Founder",
     photo: "/team/deepthi.jpg",
     bio: "B Lakshmi Deepthi is a professional with over 12 years of experience in technology, customer experience and leading teams. Over the years she has seen how often women carry emotional stress, responsibilities and unspoken feelings without anyone they can comfortably talk to. She built Divae on a simple belief: every woman deserves a safe, judgment-free space where she feels heard, understood and supported, and never alone.",
+    links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/deepthi-boyanapalli" }],
   },
   {
     name: "Beulah Pradeep",
