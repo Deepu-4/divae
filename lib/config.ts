@@ -72,3 +72,11 @@ export const PSYCHOLOGIST = {
   qualification: "M.A. (Psychology), M.Ed",
   email: "beulah.pradeep7477@gmail.com",
 };
+
+// Public contact details, shown in "Contact & Support" and in the privacy policy.
+// The phone is shown as an Indian number (+91). Change both lines if that is not right.
+export const CONTACT = {
+  email: "divaesupport@gmail.com",
+  phoneDisplay: "+91 96522 52221",
+  phoneHref: "+919652252221",
+};

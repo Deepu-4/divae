@@ -1,5 +1,6 @@
-import { HELPLINES, PROJECT_URL, TAGLINE, TEAM_MEMBERS, TRIAL_DAYS_LABEL } from "@/lib/config";
-import { IconArrow, IconChat, IconEar, IconGlobe, IconLeaf, IconLock, IconMemory, IconMic, IconShield } from "./icons";
+import { CONTACT, HELPLINES, PROJECT_URL, TAGLINE, TEAM_MEMBERS, TRIAL_DAYS_LABEL } from "@/lib/config";
+import { IconArrow, IconChat, IconEar, IconGlobe, IconLeaf, IconLock, IconMail, IconMemory, IconMic, IconPhone, IconShield } from "./icons";
+import { scrollToSection } from "./LandingNav";
 
 // Every statement on this page should be true of the app as it works today.
 // If a feature changes, update the matching line here.
@@ -211,6 +212,64 @@ export function Team() {
   );
 }
 
+export function ContactSupport() {
+  const mail = (subject: string) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}`;
+  return (
+    <section id="contact" className="lp-section lp-alt" aria-labelledby="contact-h">
+      <div className="lp-wrap">
+        <p className="lp-eyebrow">Contact &amp; support</p>
+        <h2 id="contact-h" className="lp-h2">We would love to hear from you</h2>
+        <p className="muted" style={{ maxWidth: 560 }}>
+          Questions, feedback or a problem with Divae? Reach out and we will be glad to help.
+        </p>
+
+        <div className="lp-grid lp-contact">
+          <div className="lp-card">
+            <span className="lp-ico" aria-hidden="true"><IconMail /></span>
+            <h3>Email us</h3>
+            <p className="muted">For questions, feedback and help with your account.</p>
+            <a className="lp-contact-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </div>
+          <div className="lp-card">
+            <span className="lp-ico" aria-hidden="true"><IconPhone /></span>
+            <h3>Call us</h3>
+            <p className="muted">Prefer to talk to someone? You can phone us on this number.</p>
+            <a className="lp-contact-link" href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phoneDisplay}</a>
+          </div>
+        </div>
+
+        <div className="lp-grid lp-contact">
+          <div className="lp-card">
+            <h3>Report a problem</h3>
+            <p className="muted">
+              Something not working? Email us what happened and which phone or browser you were using.
+            </p>
+            <a className="small" href={mail("Divae: problem report")}>Email a problem report</a>
+          </div>
+          <div className="lp-card">
+            <h3>Delete your account</h3>
+            <p className="muted">
+              Once you are signed in, open Memory &amp; privacy to delete your account and everything in it. If you get
+              stuck, email us.
+            </p>
+            <a className="small" href={mail("Divae: help with deleting my account")}>Email us for help</a>
+          </div>
+        </div>
+
+        <div className="lp-card lp-helplines" role="note">
+          <h3>If you need help right now</h3>
+          <p className="muted">
+            Divae support is not a crisis line, and neither is Divae. If you are in danger, call{" "}
+            <a href={`tel:${HELPLINES.emergency.number}`}>{HELPLINES.emergency.number}</a>. For someone to talk to, you
+            can call Tele-MANAS on <a href={`tel:${HELPLINES.mental.number}`}>{HELPLINES.mental.number}</a> (free, many
+            languages) or the Women Helpline on <a href={`tel:${HELPLINES.women.number}`}>{HELPLINES.women.number}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ClosingCta({ onGetStarted, busy }: { onGetStarted: () => void; busy: boolean }) {
   return (
     <section className="lp-section lp-closing" aria-labelledby="close-h">
@@ -250,6 +309,16 @@ export function BeforeYouStart() {
         </div>
         <p className="small muted lp-legal">
           <a href="/privacy">Privacy policy</a>
+          <span aria-hidden="true"> · </span>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("contact");
+            }}
+          >
+            Contact
+          </a>
           <span aria-hidden="true"> · </span>
           <span>© {new Date().getFullYear()} Divae</span>
         </p>

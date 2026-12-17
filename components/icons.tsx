@@ -52,7 +52,7 @@ export const IconShield = ({ size = 22 }: P) => (
   <svg {...base(size)}><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9.5 4-1.9 7-5.1 7-9.5V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
 );
 export const IconEar = ({ size = 22 }: P) => (
-  <svg {...base(size)}><path d="M7 9a5 5 0 0 1 10 0c0 2.500-1.5 3.500-2.5 4.5S13.5 15 13.5 16.5a2.5 2.5 0 0 1-5 0" /><path d="M10 9a2 2 0 0 1 4 0" /></svg>
+  <svg {...base(size)}><path d="M7 9a5 5 0 0 1 10 0c0 2.500-1.5 3.5-2.5 4.5S13.5 15 13.5 16.5a2.5 2.5 0 0 1-5 0" /><path d="M10 9a2 2 0 0 1 4 0" /></svg>
 );
 export const IconMenu = ({ size = 24 }: P) => (
   <svg {...base(size)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -62,4 +62,10 @@ export const IconClose = ({ size = 24 }: P) => (
 );
 export const IconArrow = ({ size = 18 }: P) => (
   <svg {...base(size)}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+);
+export const IconMail = ({ size = 22 }: P) => (
+  <svg {...base(size)}><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="m4 7.5 8 6 8-6" /></svg>
+);
+export const IconPhone = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" /></svg>
 );
