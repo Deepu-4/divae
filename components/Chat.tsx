@@ -48,11 +48,11 @@ function getRecognitionCtor(): RecognitionCtor | null {
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 }
 
-const INTENTS: { mode: ChatMode; label: string; icon: React.ReactNode }[] = [
-  { mode: "listen", label: "I just need to vent", icon: <IconChatDots size={22} /> },
-  { mode: "understand", label: "Help me understand how I feel", icon: <IconLotus size={22} /> },
-  { mode: "solve", label: "Help me sort something out", icon: <IconChecklist size={22} /> },
-  { mode: "light", label: "Just chat", icon: <IconCup size={22} /> },
+const INTENTS: { mode: ChatMode; label: string; tag: string; icon: React.ReactNode }[] = [
+  { mode: "light", label: "Just chat", tag: "Casual companionship", icon: <IconCup size={22} /> },
+  { mode: "understand", label: "I\u2019m trying to figure out my feelings", tag: "Emotional understanding", icon: <IconLotus size={22} /> },
+  { mode: "solve", label: "Can we think this through together?", tag: "Clarity and problem-solving", icon: <IconChecklist size={22} /> },
+  { mode: "listen", label: "I wish someone would just listen", tag: "Emotional release", icon: <IconChatDots size={22} /> },
 ];
 
 function sortMessages(list: Message[]): Message[] {
@@ -520,7 +520,6 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
             {showCheckin ? (
               <Notice>It has been a few days. I&apos;m glad you&apos;re back. How have you been?</Notice>
             ) : null}
-            <p className="starters-label">Or start with (optional)</p>
             <div className="starters" role="radiogroup" aria-label="How would you like me to listen">
               {INTENTS.map((o) => (
                 <button
@@ -534,7 +533,10 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
                   }}
                 >
                   <span className="starter-icon" aria-hidden="true">{o.icon}</span>
-                  <span className="starter-text">{o.label}</span>
+                  <span className="starter-text">
+                    <span className="starter-label">{o.label}</span>
+                    <span className="starter-tag">{o.tag}</span>
+                  </span>
                 </button>
               ))}
             </div>
