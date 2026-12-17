@@ -127,7 +127,7 @@ describe("persona", () => {
     expect(p).toContain("You are an AI");
     expect(p).toContain("never claim to be a human");
     expect(p).toContain("Never invent a human life");
-    expect(p).toContain("Never use bullet points");
+    expect(p).toContain("Never use headings or tables");
   });
 });
 
