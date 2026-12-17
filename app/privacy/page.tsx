@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         <li>Supabase, which stores your account and chats in a database.</li>
         <li>Anthropic, whose AI model reads your messages in order to write replies.</li>
         <li>Vercel, which hosts the website.</li>
-        <li>Mixpanel, which receives the usage numbers described above.</li>
+        <li>PostHog, which receives the usage numbers described above.</li>
       </ul>
       <p>
         Some of these providers may process information outside India, including in the United States.
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
         <li>Delete any chat, or all chats, in History.</li>
         <li>
           Delete your whole account in Memory &amp; privacy. This removes your account, chats, memories, feedback and settings
-          from our database. Usage numbers already sent to Mixpanel are linked only to a random ID.
+          from our database. Usage numbers already sent to PostHog are linked only to a random ID.
         </li>
         <li>
           If you cannot do any of this yourself, email us and we will do our best to help. You can also write to us to ask what we hold

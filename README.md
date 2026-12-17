@@ -2,7 +2,7 @@
 
 An AI companion that talks like a best friend to working women (35 to 58+). It listens, remembers what matters (until she says forget), and never interrupts while she types or speaks.
 
-**Stack:** Next.js (Vercel) · Supabase (Google sign-in + database) · Claude (chat) · Mixpanel (analytics)
+**Stack:** Next.js (Vercel) · Supabase (Google sign-in + database) · Claude (chat) · PostHog (analytics)
 
 ## Environment variables (set in Vercel)
 
@@ -10,7 +10,7 @@ An AI companion that talks like a best friend to working women (35 to 58+). It l
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API | No |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API (anon / publishable key) | No |
-| `NEXT_PUBLIC_MIXPANEL_TOKEN` | Mixpanel → Project Settings → Project Token | No |
+| `NEXT_PUBLIC_POSTHOG_KEY` | PostHog → Settings → Project → Project API key | No |
 | `ANTHROPIC_API_KEY` | console.anthropic.com → API keys | **Yes, never commit** |
 | `ANTHROPIC_MODEL` | optional, default `claude-haiku-5-5` | No |
 
@@ -34,7 +34,7 @@ Checks: `npm run typecheck` and `npm test`.
 - `app/api/chat/route.ts` – the server step that checks safety, applies the trial limits, asks the AI, and saves memories
 - `lib/safety.ts` – detects high-risk messages and shows helplines instead of an AI reply
 - `lib/prompt.ts` – DIVAE's personality and rules
-- `lib/analytics.ts` – Mixpanel events (never sends what she writes)
+- `lib/analytics.ts` – PostHog events (never sends what she writes)
 
 ## Important notes
 

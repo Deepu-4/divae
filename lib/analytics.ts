@@ -1,25 +1,28 @@
-import mixpanel from "mixpanel-browser";
+import posthog from "posthog-js";
 
 /**
  * Product analytics. Rules:
  *  - Never send what she wrote, what DIVAE said, or any memory text.
  *  - People are identified only by their random account id (no name, no email).
- *  - If the Mixpanel token is missing, everything here quietly does nothing.
+ *  - If the PostHog key is missing, everything here quietly does nothing.
  */
 
 let ready = false;
 
 export function initAnalytics(): void {
   if (ready || typeof window === "undefined") return;
-  const token = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
-  if (!token) return;
+  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (!key) return;
   try {
-    mixpanel.init(token, {
+    posthog.init(key, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       persistence: "localStorage",
-      track_pageview: false,
-      ip: false,
+      capture_pageview: false,
+      capture_pageleave: false,
       autocapture: false,
-      ignore_dnt: false,
+      disable_session_recording: true,
+      person_profiles: "identified_only",
+      respect_dnt: true,
     });
     ready = true;
   } catch {
@@ -55,7 +58,7 @@ type Props = Record<string, string | number | boolean | null | undefined>;
 export function track(event: EventName, props?: Props): void {
   if (!ready) return;
   try {
-    mixpanel.track(event, props);
+    posthog.capture(event, props);
   } catch {
     /* analytics must never break the app */
   }
@@ -64,7 +67,7 @@ export function track(event: EventName, props?: Props): void {
 export function identify(userId: string): void {
   if (!ready || !userId) return;
   try {
-    mixpanel.identify(userId);
+    posthog.identify(userId);
   } catch {
     /* ignore */
   }
@@ -73,7 +76,7 @@ export function identify(userId: string): void {
 export function resetAnalytics(): void {
   if (!ready) return;
   try {
-    mixpanel.reset();
+    posthog.reset();
   } catch {
     /* ignore */
   }
