@@ -69,3 +69,17 @@ export const IconMail = ({ size = 22 }: P) => (
 export const IconPhone = ({ size = 22 }: P) => (
   <svg {...base(size)}><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" /></svg>
 );
+
+// Starter-card icons
+export const IconChatDots = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" strokeWidth="2.6" /></svg>
+);
+export const IconLotus = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M12 5c2.2 2 3 4.2 3 6.5S13.7 16 12 17c-1.7-1-3-3.2-3-5.5S9.8 7 12 5Z" /><path d="M9 14C6.5 14.2 4.4 13 3 10.5c2.8-.3 4.8.5 6 2" /><path d="M15 14c2.5.2 4.6-1 6-3.5-2.8-.3-4.8.5-6 2" /><path d="M5 18c2.5 1.6 5 2.2 7 2.2s4.5-.6 7-2.2" /></svg>
+);
+export const IconChecklist = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="m3.5 6 1.6 1.6L8 4.5" /><path d="m3.5 13 1.6 1.6L8 11.5" /><path d="M11.5 6h9" /><path d="M11.5 13h9" /><path d="M4 19.5h.01" strokeWidth="2.6" /><path d="M11.5 19.5h9" /></svg>
+);
+export const IconCup = ({ size = 22 }: P) => (
+  <svg {...base(size)}><path d="M5 10h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5V10Z" /><path d="M16 11.5h1.2a2.3 2.3 0 0 1 0 4.6H15.6" /><path d="M8 3.5c-.8 1 .8 1.6 0 2.8M11.5 3.5c-.8 1 .8 1.6 0 2.8" /></svg>
+);

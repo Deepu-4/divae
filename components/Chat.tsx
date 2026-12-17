@@ -1,5 +1,5 @@
 "use client";
-import { IconChat, IconEar, IconMemory, IconMic, IconSend, IconSpark, IconStop } from "./icons";
+import { IconChatDots, IconChecklist, IconCup, IconLotus, IconMic, IconSend, IconStop } from "./icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createChat,
@@ -47,10 +47,10 @@ function getRecognitionCtor(): RecognitionCtor | null {
 }
 
 const INTENTS: { mode: ChatMode; label: string; icon: React.ReactNode }[] = [
-  { mode: "listen", label: "I just need to vent", icon: <IconEar size={20} /> },
-  { mode: "understand", label: "Help me understand how I feel", icon: <IconMemory size={20} /> },
-  { mode: "solve", label: "Help me sort something out", icon: <IconSpark size={20} /> },
-  { mode: "light", label: "Just chat", icon: <IconChat size={20} /> },
+  { mode: "listen", label: "I just need to vent", icon: <IconChatDots size={22} /> },
+  { mode: "understand", label: "Help me understand how I feel", icon: <IconLotus size={22} /> },
+  { mode: "solve", label: "Help me sort something out", icon: <IconChecklist size={22} /> },
+  { mode: "light", label: "Just chat", icon: <IconCup size={22} /> },
 ];
 
 function sortMessages(list: Message[]): Message[] {
@@ -501,7 +501,19 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
         {!hasMessages ? (
           <div className="stack" style={{ marginTop: "1rem" }}>
             <p className="hello-eyebrow">{greeting()}</p>
-            <h1 className="hello">{name ? `${name}, what's on your mind?` : "What's on your mind?"}</h1>
+            <h1 className="hello">
+              {name ? `${name}, what\u2019s on ` : "What\u2019s on "}
+              <span className="hello-em">
+                your mind
+                <svg className="hello-squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M3 9 C 40 2, 90 2, 130 7 S 180 10, 197 4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              </span>
+              ?
+              <svg className="hello-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+              </svg>
+            </h1>
             <p className="hello-sub">You can type or talk, and I won&apos;t interrupt.</p>
             {showCheckin ? (
               <Notice>It has been a few days. I&apos;m glad you&apos;re back. How have you been?</Notice>
