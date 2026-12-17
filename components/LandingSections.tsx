@@ -1,5 +1,5 @@
-import { CONTACT, HELPLINES, PROJECT_URL, TAGLINE, TEAM_MEMBERS, TRIAL_DAYS_LABEL } from "@/lib/config";
-import { IconArrow, IconChat, IconEar, IconGlobe, IconLeaf, IconLock, IconMail, IconMemory, IconMic, IconPhone, IconShield } from "./icons";
+import { CONTACT, HELPLINES, PROJECT_URL, TAGLINE, TEAM_MEMBERS } from "@/lib/config";
+import { IconChat, IconEar, IconGlobe, IconLeaf, IconLock, IconMail, IconMemory, IconMic, IconPhone, IconShield } from "./icons";
 import { scrollToSection } from "./LandingNav";
 
 // Every statement on this page should be true of the app as it works today.
@@ -270,59 +270,24 @@ export function ContactSupport() {
   );
 }
 
-export function ClosingCta({ onGetStarted, busy }: { onGetStarted: () => void; busy: boolean }) {
-  return (
-    <section className="lp-section lp-closing" aria-labelledby="close-h">
-      <div className="lp-wrap" style={{ textAlign: "center" }}>
-        <h2 id="close-h" className="lp-h2">Come as you are</h2>
-        <p className="muted" style={{ maxWidth: 520, margin: "0 auto 1.4rem" }}>
-          Start with {TRIAL_DAYS_LABEL} days free. Say hello, and see how it feels to be heard.
-        </p>
-        <button className="btn lp-cta" onClick={onGetStarted} disabled={busy}>
-          {busy ? "Opening Google…" : `Get Started – ${TRIAL_DAYS_LABEL} Day Free Trial`}
-          {busy ? null : <IconArrow />}
-        </button>
-      </div>
-    </section>
-  );
-}
-
-export function BeforeYouStart() {
+export function LandingFooter() {
   return (
     <footer className="lp-footer">
-      <div className="lp-wrap">
-        <div className="card lp-before">
-          <p style={{ marginBottom: "0.4rem" }}>
-            <strong>Before you start</strong>
-          </p>
-          <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            Divae is an AI, not a doctor or a therapist. She can&apos;t diagnose or treat anything.
-          </p>
-          <p className="small muted" style={{ marginBottom: "0.4rem" }}>
-            You need to be 18 or older. Your chats stay private to your account. You decide what Divae remembers: ask her
-            to forget anything, and you can delete your chats whenever you like.
-          </p>
-          <p className="small muted" style={{ marginBottom: 0 }}>
-            In an emergency, call {HELPLINES.emergency.number}. If you want someone to talk to in India, Tele-MANAS is free
-            on {HELPLINES.mental.number}.
-          </p>
-        </div>
-        <p className="small muted lp-legal">
-          <a href="/privacy">Privacy policy</a>
-          <span aria-hidden="true"> · </span>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("contact");
-            }}
-          >
-            Contact
-          </a>
-          <span aria-hidden="true"> · </span>
-          <span>© {new Date().getFullYear()} Divae</span>
-        </p>
-      </div>
+      <p className="small muted lp-legal">
+        <a href="/privacy">Privacy policy</a>
+        <span aria-hidden="true"> · </span>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("contact");
+          }}
+        >
+          Contact
+        </a>
+        <span aria-hidden="true"> · </span>
+        <span>© {new Date().getFullYear()} Divae</span>
+      </p>
     </footer>
   );
 }

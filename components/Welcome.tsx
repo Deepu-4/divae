@@ -6,7 +6,7 @@ import { TRIAL_DAYS_LABEL } from "@/lib/config";
 import { Notice } from "./ui";
 import { IconArrow, IconChat, IconLeaf, IconLock, IconMemory, IconSpark } from "./icons";
 import LandingNav from "./LandingNav";
-import { About, BeforeYouStart, ClosingCta, ContactSupport, Features, HowItWorks, PrivacySection, Team } from "./LandingSections";
+import { About, ContactSupport, Features, HowItWorks, LandingFooter, PrivacySection, Team } from "./LandingSections";
 
 export default function Welcome({ message }: { message?: string }) {
   const [busy, setBusy] = useState(false);
@@ -116,10 +116,9 @@ export default function Welcome({ message }: { message?: string }) {
         <About />
         <Team />
         <ContactSupport />
-        <ClosingCta onGetStarted={signIn} busy={busy} />
       </main>
 
-      <BeforeYouStart />
+      <LandingFooter />
     </div>
   );
 }
