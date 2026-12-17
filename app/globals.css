@@ -209,6 +209,9 @@ input[type="text"], select, textarea {
 @media (min-width: 900px) {
   .lp-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; padding: 2.5rem 1.5rem 5rem; }
   .lp-visual { margin: 0 0 0 auto; }
+  .lp-bubble.b1 { right: -2%; } .lp-bubble.b2 { right: -4%; } .lp-bubble.b3 { right: -1%; } .lp-bubble.b4 { right: -3%; }
+}
+@media (min-width: 1240px) {
   .lp-bubble.b1 { right: -7%; } .lp-bubble.b2 { right: -10%; } .lp-bubble.b3 { right: -5%; } .lp-bubble.b4 { right: -9%; }
 }
 /* Phones and small tablets: keep the chat bubbles below her face. */
