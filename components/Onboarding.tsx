@@ -88,7 +88,7 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
               <p className="ob-lead">Before we begin, I&apos;d love to know what to call you.</p>
               {error ? <Notice kind="error">{error}</Notice> : null}
               <div className="ob-field">
-                <label htmlFor="nm">First name (optional)</label>
+                <label htmlFor="nm">First name</label>
                 <input
                   id="nm"
                   type="text"
