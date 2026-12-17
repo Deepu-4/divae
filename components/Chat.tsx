@@ -1,5 +1,5 @@
 "use client";
-import { IconMic, IconSend, IconStop } from "./icons";
+import { IconChat, IconEar, IconMemory, IconMic, IconSend, IconSpark, IconStop } from "./icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createChat,
@@ -46,11 +46,11 @@ function getRecognitionCtor(): RecognitionCtor | null {
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 }
 
-const INTENTS: { mode: ChatMode; label: string }[] = [
-  { mode: "listen", label: "I just need to vent" },
-  { mode: "understand", label: "Help me understand how I feel" },
-  { mode: "solve", label: "Help me sort something out" },
-  { mode: "light", label: "Just chat" },
+const INTENTS: { mode: ChatMode; label: string; icon: React.ReactNode }[] = [
+  { mode: "listen", label: "I just need to vent", icon: <IconEar size={20} /> },
+  { mode: "understand", label: "Help me understand how I feel", icon: <IconMemory size={20} /> },
+  { mode: "solve", label: "Help me sort something out", icon: <IconSpark size={20} /> },
+  { mode: "light", label: "Just chat", icon: <IconChat size={20} /> },
 ];
 
 function sortMessages(list: Message[]): Message[] {
@@ -500,13 +500,13 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
       <div className="msgs" aria-live="polite">
         {!hasMessages ? (
           <div className="stack" style={{ marginTop: "1rem" }}>
-            <p className="muted" style={{ marginBottom: 0 }}>{greeting()}</p>
+            <p className="hello-eyebrow">{greeting()}</p>
             <h1 className="hello">{name ? `${name}, what's on your mind?` : "What's on your mind?"}</h1>
-            <p className="muted">You can type or talk, and I won&apos;t interrupt.</p>
+            <p className="hello-sub">You can type or talk, and I won&apos;t interrupt.</p>
             {showCheckin ? (
               <Notice>It has been a few days. I&apos;m glad you&apos;re back. How have you been?</Notice>
             ) : null}
-            <p className="muted small" style={{ marginBottom: 0 }}>Or start with (optional)</p>
+            <p className="starters-label">Or start with (optional)</p>
             <div className="starters" role="radiogroup" aria-label="How would you like me to listen">
               {INTENTS.map((o) => (
                 <button
@@ -519,7 +519,8 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
                     textareaRef.current?.focus();
                   }}
                 >
-                  {o.label}
+                  <span className="starter-icon" aria-hidden="true">{o.icon}</span>
+                  <span className="starter-text">{o.label}</span>
                 </button>
               ))}
             </div>
@@ -568,7 +569,7 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
               maxLength={MAX_MESSAGE_CHARS}
               onChange={onChange}
               onKeyDown={onKeyDown}
-              placeholder="Write, or tap the mic"
+              placeholder="Tell me what's on your mind..."
               aria-label="Your message"
               style={{ flex: 1 }}
             />
