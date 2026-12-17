@@ -1,3 +1,4 @@
+import { parseMessage, stripMarkdown } from "../lib/markdown";
 import { describe, it, expect } from "vitest";
 import { detectConcern, mentionsBodyChanges } from "../lib/safety";
 import { detectForget } from "../lib/forget";
@@ -166,5 +167,32 @@ describe("therapist request", () => {
   });
   it("reply holds her exact email and is not on the safety messages", () => {
     expect(THERAPIST_REPLY).toContain("beulah.pradeep7477@gmail.com");
+  });
+});
+
+describe("message formatting", () => {
+  it("keeps paragraph breaks and bolds only marked words", () => {
+    const b = parseMessage("Ha, okay! \U0001F60A\n\n**Why did the tomato turn red?**\n\nBecause it saw the dressing.");
+    expect(b.map((x) => x.t)).toEqual(["p", "p", "p"]);
+    expect(JSON.stringify(b[1])).toContain('"t":"bold"');
+    expect(JSON.stringify(b[0])).toContain("Ha, okay!");
+  });
+  it("shows plain replies as plain paragraphs", () => {
+    const b = parseMessage("That sounds exhausting. Tell me about it.");
+    expect(b).toEqual([{ t: "p", v: [{ t: "text", v: "That sounds exhausting. Tell me about it." }] }]);
+  });
+  it("makes lists, and a single line break stays a line break", () => {
+    expect(parseMessage("- one\n- two")[0].t).toBe("ul");
+    expect(parseMessage("1. a\n2. b")[0].t).toBe("ol");
+    const p = parseMessage("line one\nline two")[0];
+    expect(JSON.stringify(p)).toContain('"t":"br"');
+  });
+  it("does not treat lone asterisks or markup as formatting, and never makes HTML", () => {
+    expect(JSON.stringify(parseMessage("5 * 3 = 15"))).not.toContain("italic");
+    expect(JSON.stringify(parseMessage("<script>alert(1)</script>"))).toContain("<script>");
+    expect(JSON.stringify(parseMessage("see https://example.com/a."))).toContain('"href":"https://example.com/a"');
+  });
+  it("strips marks for reading aloud without changing the words", () => {
+    expect(stripMarkdown("**Why?** Because.\n- a")).toBe("Why? Because.\na");
   });
 });

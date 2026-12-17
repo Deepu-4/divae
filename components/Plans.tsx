@@ -35,7 +35,7 @@ export default function Plans({ ctx }: { ctx: AppCtx }) {
 
   return (
     <div>
-      <h1>Your plan</h1>
+      <h1 className="pg-title">Your plan</h1>
       <div className="card">
         <span className="badge">
           {plan.state === "trial" ? "Free trial" : plan.state === "subscribed" ? "Subscribed" : plan.state === "trial_ended" ? "Trial ended" : "Cancelled"}

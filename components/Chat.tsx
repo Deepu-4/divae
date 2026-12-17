@@ -1,4 +1,6 @@
 "use client";
+import MessageText from "./MessageText";
+import { stripMarkdown } from "@/lib/markdown";
 import { IconChatDots, IconChecklist, IconCup, IconLotus, IconMic, IconSend, IconStop } from "./icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -178,7 +180,7 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
       track("Reply Received", { kind: msg.kind, wrap_up: !!body.wrapUp });
       if (msg.kind === "safety") track("Safety Shown", { concern: body.concern || "unknown" });
       if (body.forgot === "that" || body.forgot === "everything") track("Memory Forgotten", { how: body.forgot });
-      if (msg.kind === "normal") speak(msg.content);
+      if (msg.kind === "normal") speak(stripMarkdown(msg.content));
       void ctx.refreshPlan();
       return;
     }
@@ -540,8 +542,16 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
         ) : null}
 
         {messages.map((m) => (
-          <div key={m.id} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <div className={`bubble ${m.role}`}>{m.content}</div>
+          <div key={m.id} className={`msg-row ${m.role}`}>
+            {m.role === "assistant" ? (
+              <div className="msg-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="msg-avatar" src="/mark.png" alt="" width={30} height={30} aria-hidden="true" />
+                <div className={`bubble assistant${m.kind === "safety" ? " safety" : ""}`}><MessageText text={m.content} /></div>
+              </div>
+            ) : (
+              <div className={`bubble user${m.local === "failed" ? " failed" : ""}`}>{m.content}</div>
+            )}
             {m.kind === "safety" ? <SafetyCard /> : null}
           </div>
         ))}

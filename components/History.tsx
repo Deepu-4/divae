@@ -4,11 +4,20 @@ import { deleteAllChats, deleteChat, listChats } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import type { Chat } from "@/lib/types";
 import type { AppCtx } from "./ctx";
+import { IconChat } from "./icons";
 import { Notice, Spinner } from "./ui";
 
 function when(iso: string): string {
   try {
-    return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const d = new Date(iso);
+    const now = new Date();
+    const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const days = Math.round((startOf(now) - startOf(d)) / 86400000);
+    if (days === 0) return `Today, ${time}`;
+    if (days === 1) return `Yesterday, ${time}`;
+    const date = d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: d.getFullYear() === now.getFullYear() ? undefined : "numeric" });
+    return `${date}, ${time}`;
   } catch {
     return "";
   }
@@ -63,37 +72,40 @@ export default function History({ ctx }: { ctx: AppCtx }) {
 
   return (
     <div>
-      <h1>Your chats</h1>
-      <p className="muted">Only you can see these. Deleting a chat does not remove what I remember about you. Manage that in Memory &amp; privacy.</p>
+      <h1 className="pg-title">Your chats</h1>
+      <p className="pg-sub">Only you can see these. Deleting a chat does not remove what I remember about you. Manage that in Memory &amp; privacy.</p>
       {error ? <Notice kind="error">{error}</Notice> : null}
       {chats === null && !error ? <Spinner /> : null}
 
       {chats && chats.length === 0 ? (
-        <div className="card">
-          <p>No chats yet.</p>
+        <div className="card empty-card">
+          <span className="empty-icon" aria-hidden="true"><IconChat size={26} /></span>
+          <p>No chats yet. When you talk to Divae, your conversations will be here to revisit.</p>
           <button className="btn" onClick={() => ctx.go("/chat")}>Start talking</button>
         </div>
       ) : null}
 
       {chats && chats.length > 0 ? (
         <>
-          <div className="card">
-            <ul className="list">
-              {chats.map((c) => (
-                <li key={c.id}>
-                  <div>
-                    <a href={`#/chat/${c.id}`}>{c.title || "Chat"}</a>
-                    <div className="small muted">
-                      {when(c.updated_at)} {c.status === "ended" ? "· ended" : ""}
-                    </div>
-                  </div>
-                  <button className="btn ghost" style={{ minHeight: 40, padding: "0.3rem 0.9rem" }} onClick={() => remove(c.id)} disabled={busy} aria-label={`Delete chat ${c.title}`}>
-                    Delete
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="chatlist">
+            {chats.map((c) => (
+              <li key={c.id} className="chatitem">
+                <a className="chatitem-main" href={`#/chat/${c.id}`}>
+                  <span className="chatitem-icon" aria-hidden="true"><IconChat size={20} /></span>
+                  <span className="chatitem-text">
+                    <span className="chatitem-title">{c.title || "Chat"}</span>
+                    <span className="chatitem-meta">
+                      {when(c.updated_at)}
+                      {c.status === "ended" ? <span className="pill-ended">Ended</span> : null}
+                    </span>
+                  </span>
+                </a>
+                <button className="btn ghost chatitem-del" onClick={() => remove(c.id)} disabled={busy} aria-label={`Delete chat ${c.title || "Chat"}`}>
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
 
           {!confirmAll ? (
             <button className="btn ghost" onClick={() => setConfirmAll(true)}>Delete all chats</button>

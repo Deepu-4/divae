@@ -83,7 +83,8 @@ export default function MemoryPrivacy({ ctx }: { ctx: AppCtx }) {
 
   return (
     <div>
-      <h1>Memory &amp; privacy</h1>
+      <h1 className="pg-title">Memory &amp; privacy</h1>
+      <p className="pg-sub">You are in charge of what I remember. Nothing here changes unless you change it.</p>
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="ok">{info}</Notice> : null}
 
@@ -98,24 +99,23 @@ export default function MemoryPrivacy({ ctx }: { ctx: AppCtx }) {
         </label>
       </div>
 
-      <h2>What I remember</h2>
+      <h2 className="sec-title">What I remember</h2>
+      <p className="sec-sub">These are the things I have kept so far. You can remove any of them.</p>
       {memories === null && !error ? <Spinner /> : null}
       {memories && memories.length === 0 ? (
-        <div className="card"><p className="muted" style={{ marginBottom: 0 }}>Nothing saved yet.</p></div>
+        <div className="card empty-card"><p className="muted" style={{ marginBottom: 0 }}>Nothing saved yet.</p></div>
       ) : null}
       {memories && memories.length > 0 ? (
-        <div className="card">
-          <ul className="list">
-            {memories.map((m) => (
-              <li key={m.id}>
-                <div>{m.content}</div>
-                <button className="btn ghost" style={{ minHeight: 40, padding: "0.3rem 0.9rem" }} onClick={() => removeOne(m.id)} disabled={busy} aria-label={`Forget: ${m.content}`}>
-                  Forget
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="chatlist">
+          {memories.map((m) => (
+            <li key={m.id} className="chatitem memitem">
+              <div className="memitem-text">{m.content}</div>
+              <button className="btn ghost chatitem-del" onClick={() => removeOne(m.id)} disabled={busy} aria-label={`Forget: ${m.content}`}>
+                Forget
+              </button>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {memories && memories.length > 0 ? (
@@ -132,7 +132,7 @@ export default function MemoryPrivacy({ ctx }: { ctx: AppCtx }) {
         )
       ) : null}
 
-      <h2 style={{ marginTop: "1.5rem" }}>Your privacy</h2>
+      <h2 className="sec-title">Your privacy</h2>
       <div className="card">
         <p className="small">Your chats and memories are stored under your account and are only visible to you. We do not sell your information.</p>
         <p className="small">Usage numbers (like which screens are used) help us improve Divae. They never include what you write, and they are linked to a random ID, not your name or email.</p>
@@ -142,7 +142,7 @@ export default function MemoryPrivacy({ ctx }: { ctx: AppCtx }) {
         </p>
       </div>
 
-      <h2>Delete my account</h2>
+      <h2 className="sec-title">Delete my account</h2>
       {!confirmDelete ? (
         <button className="btn ghost" onClick={() => setConfirmDelete(true)}>Delete my account and everything in it</button>
       ) : (

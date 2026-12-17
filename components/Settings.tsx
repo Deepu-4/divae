@@ -28,10 +28,12 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
 
   return (
     <div>
-      <h1>Settings</h1>
+      <h1 className="pg-title">Settings</h1>
+      <p className="pg-sub">Your profile, language and voice, and your account.</p>
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="ok">{info}</Notice> : null}
 
+      <h2 className="sec-title">Your profile</h2>
       <div className="card stack">
         <div>
           <label htmlFor="nm">Your name</label>
@@ -42,6 +44,7 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
         </button>
       </div>
 
+      <h2 className="sec-title">Language, voice and check-ins</h2>
       <div className="card stack">
         <div>
           <label htmlFor="lang">Language for voice</label>
@@ -79,6 +82,7 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
         </label>
       </div>
 
+      <h2 className="sec-title">Account</h2>
       <div className="card">
         <p className="small muted">Signed in as {ctx.email || "your Google account"}</p>
         <div className="row">
