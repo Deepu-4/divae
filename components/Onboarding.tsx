@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { MAX_NAME_CHARS } from "@/lib/config";
 import type { AppCtx } from "./ctx";
@@ -9,9 +9,21 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState((ctx.profile.display_name || "").split(" ")[0] || "");
   const [adult, setAdult] = useState(false);
-  const [memory, setMemory] = useState(true);
+  // Nothing is pre-selected: she makes this choice herself.
+  const [memory, setMemory] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+
+  // After moving between steps, put keyboard and screen-reader focus on the new heading.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [step]);
 
   function next() {
     setError("");
@@ -24,6 +36,10 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
 
   async function finish() {
     if (busy) return;
+    if (memory === null) {
+      setError("Please choose one of the two options to continue.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -43,65 +59,99 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
   }
 
   return (
-    <main className="page">
-      <div className="center center-left">
-        <div className="brand" style={{ marginBottom: "1rem" }}>Divae</div>
+    <main className="ob-page">
+      <div className="ob-card">
+        <div className="ob-visual" aria-hidden="true">
+          <div className="ob-photo" />
+          <p className="ob-visual-text">This is your space.</p>
+        </div>
 
-        {step === 1 ? (
-          <div className="stack">
-            <h1>Let&apos;s get you set up</h1>
-            <p className="muted">Just two quick things.</p>
-            {error ? <Notice kind="error">{error}</Notice> : null}
-            <div>
-              <label htmlFor="nm">What should I call you? (optional)</label>
-              <input
-                id="nm"
-                type="text"
-                value={name}
-                maxLength={MAX_NAME_CHARS}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="given-name"
-                placeholder="Your first name"
-              />
+        <div className="ob-body">
+          <div className="ob-top">
+            <span className="brand-row">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/mark.png" alt="" width={30} height={30} />
+              <span className="brand ob-brand">Divae</span>
+            </span>
+            <div className="ob-progress" role="group" aria-label={`Step ${step} of 2`}>
+              <span className="ob-progress-text">Step {step} of 2</span>
+              <span className="ob-bars" aria-hidden="true">
+                <span className="on" />
+                <span className={step === 2 ? "on" : ""} />
+              </span>
             </div>
-            <label className="check">
-              <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-              <span>I am 18 or older, and I understand Divae is an AI companion, not a doctor or therapist.</span>
-            </label>
-            <button className="btn block" onClick={next}>Continue</button>
           </div>
-        ) : (
-          <div className="stack">
-            <h1>Should I remember you?</h1>
-            <p>
-              Like a good friend, I can remember what you tell me, so you don&apos;t have to repeat yourself. I keep it
-              until you ask me to forget. You can see, remove or turn this off at any time.
-            </p>
-            {error ? <Notice kind="error">{error}</Notice> : null}
-            <div className="row" role="radiogroup" aria-label="Memory choice">
-              <button
-                className={`chip ${memory ? "on" : ""}`}
-                role="radio"
-                aria-checked={memory}
-                onClick={() => setMemory(true)}
-              >
-                Yes, remember me (suggested)
+
+          {step === 1 ? (
+            <div className="ob-step" key="s1">
+              <h1 ref={headingRef} tabIndex={-1}>Let&apos;s make this space yours.</h1>
+              <p className="ob-lead">Before we begin, I&apos;d love to know what to call you.</p>
+              {error ? <Notice kind="error">{error}</Notice> : null}
+              <div className="ob-field">
+                <label htmlFor="nm">First name (optional)</label>
+                <input
+                  id="nm"
+                  type="text"
+                  value={name}
+                  maxLength={MAX_NAME_CHARS}
+                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="given-name"
+                  placeholder="Your first name"
+                />
+              </div>
+              <label className="check ob-check">
+                <input type="checkbox" checked={adult} onChange={(e) => { setAdult(e.target.checked); if (e.target.checked) setError(""); }} />
+                <span>I confirm that I am 18 years or older.</span>
+              </label>
+              <p className="small muted ob-fine">Divae is an AI companion, not a doctor or therapist.</p>
+              <button className="btn block ob-btn" onClick={next}>Continue</button>
+            </div>
+          ) : (
+            <div className="ob-step" key="s2">
+              <h1 ref={headingRef} tabIndex={-1}>Can I remember the little things about you?</h1>
+              <p className="ob-lead">
+                Remembering what matters helps me understand you better and makes our conversations feel more personal.
+                It&apos;s always your choice.
+              </p>
+              {error ? <Notice kind="error">{error}</Notice> : null}
+              <div className="ob-options" role="radiogroup" aria-label="Memory choice">
+                <label className={`ob-option ${memory === true ? "on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="memory"
+                    checked={memory === true}
+                    onChange={() => { setMemory(true); setError(""); }}
+                  />
+                  <span className="ob-option-text">
+                    <strong>Yes, remember me</strong>
+                    <span>Remember what I share and prefer, so our conversations feel more personal.</span>
+                  </span>
+                </label>
+                <label className={`ob-option ${memory === false ? "on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="memory"
+                    checked={memory === false}
+                    onChange={() => { setMemory(false); setError(""); }}
+                  />
+                  <span className="ob-option-text">
+                    <strong>No, don&apos;t remember</strong>
+                    <span>Let&apos;s keep every conversation without saving personal memories for future chats.</span>
+                  </span>
+                </label>
+              </div>
+              <p className="small muted ob-fine">
+                Either way, we can talk just the same. You can see, remove or change this at any time in Memory &amp; privacy.
+              </p>
+              <button className="btn block ob-btn" onClick={finish} disabled={busy}>
+                {busy ? "Saving…" : "Start talking"}
               </button>
-              <button
-                className={`chip ${!memory ? "on" : ""}`}
-                role="radio"
-                aria-checked={!memory}
-                onClick={() => setMemory(false)}
-              >
-                No, don&apos;t remember
+              <button className="btn ghost block ob-btn" onClick={() => { setError(""); setStep(1); }} disabled={busy}>
+                Back
               </button>
             </div>
-            <button className="btn block" onClick={finish} disabled={busy}>
-              {busy ? "Saving…" : "Start talking"}
-            </button>
-            <button className="btn ghost block" onClick={() => setStep(1)} disabled={busy}>Back</button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </main>
   );
