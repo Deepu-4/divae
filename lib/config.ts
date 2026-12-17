@@ -62,6 +62,7 @@ export const TEAM_MEMBERS: {
     photo: "/team/beulah.jpg",
     credentials: "M.A. (Psychology), M.Ed",
     bio: "Beulah is a psychologist and therapy practitioner. She hosts the YouTube channel \u201cLet Her Speak with Beulah\u201d.",
+    links: [{ label: "Watch on YouTube", url: "https://www.youtube.com/@LetHerspeakwithBeulah" }],
   },
 ];
 export const PROJECT_URL = "https://github.com/Deepu-4/divae";
