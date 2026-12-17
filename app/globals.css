@@ -195,7 +195,7 @@ input[type="text"], select, textarea {
 .lp-frame { position: absolute; inset: 0; border-radius: 36px; overflow: hidden; box-shadow: 0 30px 60px rgba(90, 27, 85, 0.18); }
 .lp-frame-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; padding-left: 12%; background: radial-gradient(circle at 70% 25%, #ffe9ee 0, transparent 50%), radial-gradient(circle at 20% 85%, #e6d6f0 0, transparent 55%), linear-gradient(160deg, #f6dbe6, #eadcf3); }
 .lp-frame-bg img { width: 40%; height: auto; opacity: 0.92; filter: drop-shadow(0 14px 28px rgba(90, 27, 85, 0.25)); }
-.lp-photo { position: absolute; inset: 0; background: url("/hero.jpg") center / cover no-repeat; }
+.lp-photo { position: absolute; inset: 0; background: url("/hero.jpg") 46% center / cover no-repeat; }
 .lp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251, 238, 243, 0) 60%, rgba(251, 238, 243, 0.35)); }
 .lp-bubbles { list-style: none; margin: 0; padding: 0; }
 .lp-bubble { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1px solid #efd9e5; box-shadow: 0 10px 24px rgba(90, 27, 85, 0.12); font-size: 0.92rem; color: var(--ink); white-space: nowrap; animation: lp-float 7s ease-in-out infinite; }
@@ -210,6 +210,14 @@ input[type="text"], select, textarea {
   .lp-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; padding: 2.5rem 1.5rem 5rem; }
   .lp-visual { margin: 0 0 0 auto; }
   .lp-bubble.b1 { right: -7%; } .lp-bubble.b2 { right: -10%; } .lp-bubble.b3 { right: -5%; } .lp-bubble.b4 { right: -9%; }
+}
+/* Phones and small tablets: keep the chat bubbles below her face. */
+@media (max-width: 899px) {
+  .lp-visual { aspect-ratio: 1 / 1.22; }
+  .lp-bubble.b1 { top: 55%; }
+  .lp-bubble.b2 { top: 66%; }
+  .lp-bubble.b3 { top: 77%; }
+  .lp-bubble.b4 { top: 88%; }
 }
 @media (max-width: 520px) {
   .lp-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
