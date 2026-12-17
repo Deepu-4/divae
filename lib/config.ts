@@ -53,11 +53,13 @@ export const TEAM_MEMBERS: {
   {
     name: "B Lakshmi Deepthi",
     role: "Founder",
+    photo: "/team/deepthi.jpg",
     bio: "B Lakshmi Deepthi is a professional with over 12 years of experience in technology, customer experience and leading teams. Over the years she has seen how often women carry emotional stress, responsibilities and unspoken feelings without anyone they can comfortably talk to. She built Divae on a simple belief: every woman deserves a safe, judgment-free space where she feels heard, understood and supported, and never alone.",
   },
   {
     name: "Beulah Pradeep",
     role: "Counseling Psychologist",
+    photo: "/team/beulah.jpg",
     credentials: "M.A. (Psychology), M.Ed",
     bio: "Beulah is a psychologist and therapy practitioner. She hosts the YouTube channel \u201cLet Her Speak with Beulah\u201d.",
   },

@@ -174,7 +174,7 @@ export function Team() {
               <article key={m.name} className="lp-card lp-person">
                 {m.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className="lp-photo-round" src={m.photo} alt={m.name} width={96} height={96} />
+                  <img className="lp-photo-round" src={m.photo} alt={m.name} width={112} height={112} />
                 ) : (
                   <span className="lp-avatar" aria-hidden="true">{m.name.trim().charAt(0).toUpperCase()}</span>
                 )}
