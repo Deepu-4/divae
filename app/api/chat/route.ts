@@ -3,11 +3,13 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { callClaude, AiError } from "@/lib/anthropic";
 import { detectConcern, mentionsBodyChanges } from "@/lib/safety";
 import { detectForget } from "@/lib/forget";
+import { asksForTherapist } from "@/lib/therapist";
 import { normalizeTurns, parseMemoryFacts, normalizeForCompare, type ChatTurn } from "@/lib/messages";
 import {
   buildSystemPrompt,
   MEMORY_EXTRACT_SYSTEM,
   SAFETY_MESSAGES,
+  THERAPIST_REPLY,
   FORGET_THAT_REPLY,
   FORGET_NOTHING_REPLY,
   FORGET_EVERYTHING_ASK,
@@ -164,6 +166,13 @@ export async function POST(req: Request) {
     const saved = await saveAssistant(reply, "normal");
     if (!saved) return json({ error: "could_not_save" }, 500);
     return json({ ok: true, reply, messageId: saved.id, createdAt: saved.created_at, kind: "normal", forgot });
+  }
+
+  // ---- 5b. She asks for a therapist (free, never counted). Safety above always wins. ----
+  if (asksForTherapist(lastUserText)) {
+    const saved = await saveAssistant(THERAPIST_REPLY, "normal");
+    if (!saved) return json({ error: "could_not_save" }, 500);
+    return json({ ok: true, reply: THERAPIST_REPLY, messageId: saved.id, createdAt: saved.created_at, kind: "normal" });
   }
 
   // ---- 6. Plan and daily allowance ----

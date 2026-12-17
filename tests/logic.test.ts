@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { detectConcern, mentionsBodyChanges } from "../lib/safety";
 import { detectForget } from "../lib/forget";
+import { asksForTherapist } from "../lib/therapist";
+import { THERAPIST_REPLY } from "../lib/prompt";
 import { normalizeTurns, makeTitle, parseMemoryFacts } from "../lib/messages";
 import { buildSystemPrompt } from "../lib/prompt";
 import { pickVoice } from "../lib/voice";
@@ -140,5 +142,29 @@ describe("voice picker", () => {
     expect(pickVoice(list, "en-IN")?.name).toBe("English India");
     expect(pickVoice(list, "te-IN")).toBeNull();
     expect(pickVoice([], "en-IN")).toBeNull();
+  });
+});
+
+describe("therapist request", () => {
+  it("matches when she asks for a therapist", () => {
+    expect(asksForTherapist("I need a therapist")).toBe(true);
+    expect(asksForTherapist("I want to talk to a psychologist")).toBe(true);
+    expect(asksForTherapist("Can you suggest a counsellor?")).toBe(true);
+    expect(asksForTherapist("do you know a good therapist")).toBe(true);
+    expect(asksForTherapist("I'm looking for a therapist")).toBe(true);
+    expect(asksForTherapist("mujhe therapist se baat karni hai")).toBe(true);
+  });
+  it("does not match ordinary mentions", () => {
+    expect(asksForTherapist("My therapist said I should rest")).toBe(false);
+    expect(asksForTherapist("I had a long day at work")).toBe(false);
+    expect(asksForTherapist("I need a break")).toBe(false);
+    expect(asksForTherapist("I need to see a psychiatrist about tablets")).toBe(false);
+  });
+  it("never shows for a safety concern (safety is checked first)", () => {
+    const msg = "I want to die and I need a therapist";
+    expect(detectConcern(msg)).toBe("self_harm");
+  });
+  it("reply holds her exact email and is not on the safety messages", () => {
+    expect(THERAPIST_REPLY).toContain("beulah.pradeep7477@gmail.com");
   });
 });

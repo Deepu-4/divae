@@ -93,7 +93,6 @@ input[type="text"], select, textarea {
 .thinking { align-self: flex-start; color: var(--muted); font-size: 0.9rem; padding: 0.2rem 0.5rem; }
 .safety-card { align-self: stretch; background: #fff7ed; border: 2px solid #f0b27a; border-radius: var(--radius); padding: 0.9rem 1rem; }
 .safety-card .lines { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.5rem; }
-.safety-psych { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid #f0d3b5; }
 .safety-card a.callbtn { display: inline-block; background: #fff; border: 1px solid #f0b27a; border-radius: 12px; padding: 0.5rem 0.8rem; text-decoration: none; color: #7a3e00; font-weight: 600; }
 
 .composer { position: sticky; bottom: 5.6rem; background: var(--bg); padding: 0.5rem 0 0.4rem; }

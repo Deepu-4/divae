@@ -1,5 +1,5 @@
 import type { ChatMode, LanguageCode } from "./types";
-import { MAX_MEMORIES_IN_PROMPT } from "./config";
+import { MAX_MEMORIES_IN_PROMPT, PSYCHOLOGIST } from "./config";
 
 const LANGUAGE_NAMES: Record<LanguageCode, string> = {
   en: "English",
@@ -137,6 +137,10 @@ export const SAFETY_MESSAGES: Record<"self_harm" | "abuse" | "danger", string> =
   danger:
     "That sounds serious, and your safety comes first. If this is an emergency, please call 112 right now or ask someone near you to help. If it is about your health, please contact a doctor or go to the nearest hospital. I'm here with you, and you can tell me more once you are safe.",
 };
+
+// Shown only when she asks for a therapist. Fixed wording, so the contact is always exact.
+export const THERAPIST_REPLY =
+  `Of course. If you would like to talk to a psychologist, you can write to ${PSYCHOLOGIST.name} (${PSYCHOLOGIST.qualification}). She is a psychologist and therapy practitioner who has agreed to hear from women using Divae. Her email is ${PSYCHOLOGIST.email}. Please ask her about timings and fees directly. She is an independent professional, and I can't see your emails or messages to her. I'm still here to talk whenever you like.`;
 
 export const FORGET_THAT_REPLY =
   "Done, I've forgotten that. It's gone from what I remember about you.";
