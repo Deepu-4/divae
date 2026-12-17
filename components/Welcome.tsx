@@ -60,7 +60,7 @@ export default function Welcome({ message }: { message?: string }) {
         </button>
 
         <p className="small muted" style={{ marginTop: "0.8rem", marginBottom: 0 }}>
-          New here? Continue with Google to start your {TRIAL_DAYS_LABEL}-day free trial.
+          Your journey with Divae starts here. Enjoy {TRIAL_DAYS_LABEL} days free!
         </p>
 
         <div className="card" style={{ marginTop: "2rem", textAlign: "left", maxWidth: 460 }}>
