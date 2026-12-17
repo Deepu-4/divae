@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { PlanStatus } from "@/lib/types";
-import { IconChat, IconHistory, IconMemory, IconSettings } from "./icons";
+import { IconChat, IconClose, IconHistory, IconMemory, IconMenu, IconSettings } from "./icons";
 
 const LINKS: { key: string; href: string; label: string; icon: React.ReactNode }[] = [
   { key: "chat", href: "#/chat", label: "Chat", icon: <IconChat /> },
@@ -32,28 +33,62 @@ export default function Shell({
   // Plan and checkout live under Settings now.
   const active = section === "checkout" || section === "plans" ? "settings" : section;
   const chip = trialChip(plan);
+  const [open, setOpen] = useState(false);
+
+  // Close the phone menu when she moves to another page, or presses Escape.
+  useEffect(() => {
+    setOpen(false);
+  }, [section]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <div className="page">
       <header className="topbar">
-        <span className="brand brand-row">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mark.png" alt="" width={28} height={28} aria-hidden="true" />
-          Divae
-        </span>
-        {chip ? (
-          <a className="trial-chip" href="#/plans" aria-label={chip}>
-            {chip}
-          </a>
-        ) : null}
+        <div className="topbar-left">
+          <span className="brand brand-row">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/mark.png" alt="" width={28} height={28} aria-hidden="true" />
+            Divae
+          </span>
+          {chip ? (
+            <a className="trial-chip" href="#/plans" aria-label={chip}>
+              {chip}
+            </a>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <IconClose size={22} /> : <IconMenu size={22} />}
+        </button>
+        <nav id="main-nav" className={`topnav ${open ? "open" : ""}`} aria-label="Main">
+          {LINKS.map((l) => (
+            <a
+              key={l.key}
+              href={l.href}
+              title={l.label}
+              className={active === l.key ? "active" : ""}
+              aria-current={active === l.key ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {l.icon}
+              <span>{l.label}</span>
+            </a>
+          ))}
+        </nav>
       </header>
-      <nav className="tabbar" aria-label="Main">
-        {LINKS.map((l) => (
-          <a key={l.key} href={l.href} className={active === l.key ? "active" : ""} aria-current={active === l.key ? "page" : undefined}>
-            {l.icon}
-            <span>{l.label}</span>
-          </a>
-        ))}
-      </nav>
       <main style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>{children}</main>
     </div>
   );
