@@ -4,7 +4,7 @@ import "@fontsource/belleza/latin-ext-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Divae: someone to talk to",
+  title: "Divae: a little connection, a lighter heart",
   description: "Divae is an AI friend for women. She listens, remembers what matters to you, and never interrupts.",
 };
 

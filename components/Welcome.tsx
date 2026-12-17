@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { track } from "@/lib/analytics";
-import { TAGLINE, TRIAL_DAYS_LABEL } from "@/lib/config";
+import { TAGLINE, TAGLINE_SUB, TRIAL_DAYS_LABEL } from "@/lib/config";
 import { GoogleMark, Notice } from "./ui";
 
 export default function Welcome({ message }: { message?: string }) {
@@ -32,10 +32,11 @@ export default function Welcome({ message }: { message?: string }) {
       <div className="center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.png" alt="DIVAE" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
-        <h1 style={{ marginTop: "0.5rem" }}>{TAGLINE}</h1>
+        <h1 style={{ marginTop: "0.5rem", marginBottom: "0.5rem" }}>{TAGLINE}</h1>
+        <p className="tagline-sub">{TAGLINE_SUB}</p>
         <p className="muted" style={{ maxWidth: 460 }}>
-          Tell Divae about your day, the stress, the things you can&apos;t say at work. She listens, remembers what matters
-          to you, and never talks over you.
+          Tell Divae about your day — the little joys, the workplace stress, and everything you wish you could say but
+          can&apos;t. She listens without judgment, remembers what matters to you, and gives you the space to be heard.
         </p>
 
         <div
