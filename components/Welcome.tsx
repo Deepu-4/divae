@@ -31,7 +31,7 @@ export default function Welcome({ message }: { message?: string }) {
     <main className="page">
       <div className="center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" alt="DIVAE" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
+        <img src="/logo.png" alt="Divae" width={220} height={176} style={{ maxWidth: "70%", height: "auto" }} />
         <h1 style={{ marginTop: "0.5rem", marginBottom: "0.5rem" }}>{TAGLINE}</h1>
         <p className="tagline-sub">{TAGLINE_SUB}</p>
         <p className="muted" style={{ maxWidth: 460 }}>

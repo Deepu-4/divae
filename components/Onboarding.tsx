@@ -16,7 +16,7 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
   function next() {
     setError("");
     if (!adult) {
-      setError("DIVAE is for adults aged 18 and above. Please confirm to continue.");
+      setError("Divae is for adults aged 18 and above. Please confirm to continue.");
       return;
     }
     setStep(2);
@@ -45,7 +45,7 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
   return (
     <main className="page">
       <div className="center center-left">
-        <div className="brand" style={{ marginBottom: "1rem" }}>DIVAE</div>
+        <div className="brand" style={{ marginBottom: "1rem" }}>Divae</div>
 
         {step === 1 ? (
           <div className="stack">
@@ -66,7 +66,7 @@ export default function Onboarding({ ctx }: { ctx: AppCtx }) {
             </div>
             <label className="check">
               <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-              <span>I am 18 or older, and I understand DIVAE is an AI companion, not a doctor or therapist.</span>
+              <span>I am 18 or older, and I understand Divae is an AI companion, not a doctor or therapist.</span>
             </label>
             <button className="btn block" onClick={next}>Continue</button>
           </div>

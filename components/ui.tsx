@@ -34,7 +34,7 @@ export function SafetyCard() {
         </a>
       </div>
       <p className="small muted" style={{ marginTop: "0.6rem", marginBottom: 0 }}>
-        DIVAE is an AI and cannot replace a person who can be with you.
+        Divae is an AI and cannot replace a person who can be with you.
       </p>
     </div>
   );

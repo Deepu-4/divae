@@ -1,4 +1,5 @@
 "use client";
+import { IconMic, IconSend, IconStop } from "./icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createChat,
@@ -59,6 +60,11 @@ function sortMessages(list: Message[]): Message[] {
 function mergeMessages(list: Message[], add: Message): Message[] {
   if (list.some((m) => m.id === add.id)) return list;
   return sortMessages([...list, add]);
+}
+
+function greeting(): string {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning," : h < 17 ? "Good afternoon," : "Good evening,";
 }
 
 export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId: string }) {
@@ -482,22 +488,32 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
         <FeedbackModal userId={ctx.userId} chatId={chat.id} onClose={() => setShowFeedback(false)} />
       ) : null}
 
+      {hasMessages && canChat && !ended ? (
+        <div className="chat-head">
+          <span className="muted small">Your chat with Divae</span>
+          <button className="btn ghost endbtn" onClick={endThisChat} disabled={thinking}>
+            End chat
+          </button>
+        </div>
+      ) : null}
+
       <div className="msgs" aria-live="polite">
         {!hasMessages ? (
           <div className="stack" style={{ marginTop: "1rem" }}>
-            <h1>{name ? `Hi ${name}.` : "Hi."}</h1>
-            <p>What&apos;s on your mind today? You can type or talk, and I won&apos;t interrupt.</p>
+            <p className="muted" style={{ marginBottom: 0 }}>{greeting()}</p>
+            <h1 className="hello">{name ? `${name}, what's on your mind?` : "What's on your mind?"}</h1>
+            <p className="muted">You can type or talk, and I won&apos;t interrupt.</p>
             {showCheckin ? (
               <Notice>It has been a few days. I&apos;m glad you&apos;re back. How have you been?</Notice>
             ) : null}
-            <p className="muted small">How would you like me to listen?</p>
-            <div className="chips" role="radiogroup" aria-label="How would you like me to listen">
+            <p className="muted small" style={{ marginBottom: 0 }}>Or start with (optional)</p>
+            <div className="starters" role="radiogroup" aria-label="How would you like me to listen">
               {INTENTS.map((o) => (
                 <button
                   key={o.mode}
                   role="radio"
                   aria-checked={mode === o.mode}
-                  className={`chip ${mode === o.mode ? "on" : ""}`}
+                  className={`starter ${mode === o.mode ? "on" : ""}`}
                   onClick={() => {
                     setMode(mode === o.mode ? "open" : o.mode);
                     textareaRef.current?.focus();
@@ -517,7 +533,7 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
           </div>
         ))}
 
-        {thinking ? <div className="thinking" aria-live="polite">DIVAE is with you…</div> : null}
+        {thinking ? <div className="thinking" aria-live="polite">Divae is with you…</div> : null}
         <div ref={endRef} />
       </div>
 
@@ -552,27 +568,24 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
               maxLength={MAX_MESSAGE_CHARS}
               onChange={onChange}
               onKeyDown={onKeyDown}
-              placeholder="Write or tap the mic…"
+              placeholder="Write, or tap the mic"
               aria-label="Your message"
               style={{ flex: 1 }}
             />
             {micSupported ? (
               <button className={`iconbtn ${micOn ? "on" : ""}`} onClick={toggleMic} aria-pressed={micOn} aria-label={micOn ? "Stop voice typing" : "Start voice typing"} title="Voice typing">
-                {micOn ? "■" : "🎤"}
+                {micOn ? <IconStop /> : <IconMic />}
               </button>
             ) : null}
-            <button className="btn" onClick={() => void send()} disabled={!input.trim()}>
-              Send
+            <button className="sendbtn" onClick={() => void send()} disabled={!input.trim()} aria-label="Send">
+              <IconSend />
             </button>
           </div>
-          <div className="row between" style={{ marginTop: "0.4rem" }}>
-            <span className="small muted">{lowNote || (micOn ? "Listening… tap ■ when you are done." : "")}</span>
-            {hasMessages ? (
-              <button className="btn ghost" style={{ minHeight: 36, padding: "0.3rem 0.9rem" }} onClick={endThisChat} disabled={thinking}>
-                End chat
-              </button>
-            ) : null}
-          </div>
+          {lowNote || micOn ? (
+            <div className="small muted" style={{ marginTop: "0.4rem", paddingLeft: "0.4rem" }}>
+              {lowNote || "Listening… tap the square when you are done."}
+            </div>
+          ) : null}
         </div>
       ) : hasMessages && !ended ? (
         <div className="row" style={{ marginBottom: "0.8rem" }}>

@@ -179,7 +179,7 @@ export default function App() {
     return (
       <main className="page">
         <div className="center center-left">
-          <h1 className="brand">DIVAE</h1>
+          <h1 className="brand">Divae</h1>
           <Notice kind="error">
             The app is not connected to its database yet. The site owner needs to add the Supabase keys in Vercel
             (NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY) and redeploy.
@@ -194,7 +194,7 @@ export default function App() {
       <main className="page">
         <div className="center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mark.png" alt="DIVAE" width={72} height={72} />
+          <img src="/mark.png" alt="Divae" width={72} height={72} />
           <Spinner label="Just a moment…" />
         </div>
       </main>
@@ -207,7 +207,7 @@ export default function App() {
     return (
       <main className="page">
         <div className="center center-left">
-          <h1 className="brand">DIVAE</h1>
+          <h1 className="brand">Divae</h1>
           <Notice kind="error">{loadError || "We couldn't open your account just now. Please refresh the page and try again."}</Notice>
           <div className="row">
             <button className="btn" onClick={() => setReloadTick((n) => n + 1)}>
@@ -263,5 +263,5 @@ export default function App() {
     }
   }
 
-  return <Shell section={section}>{page}</Shell>;
+  return <Shell section={section} plan={plan}>{page}</Shell>;
 }

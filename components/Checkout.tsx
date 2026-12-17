@@ -26,7 +26,7 @@ export default function Checkout({ ctx }: { ctx: AppCtx }) {
       const p = await startTestSubscription();
       ctx.setPlan(p);
       track("Subscription Activated", { mode: "test" });
-      setDone("You are subscribed in test mode. Thank you for helping us test DIVAE.");
+      setDone("You are subscribed in test mode. Thank you for helping us test Divae.");
     } catch {
       setError("We could not start the subscription. Please try again.");
     } finally {
@@ -55,7 +55,7 @@ export default function Checkout({ ctx }: { ctx: AppCtx }) {
     <div>
       <h1>{subscribed ? "Manage subscription" : "Subscribe"}</h1>
       <Notice>
-        <strong>Test mode.</strong> No money is taken and no card details are needed. This is a practice checkout while DIVAE is being tested.
+        <strong>Test mode.</strong> No money is taken and no card details are needed. This is a practice checkout while Divae is being tested.
       </Notice>
       {error ? <Notice kind="error">{error}</Notice> : null}
       {done ? <Notice kind="ok">{done}</Notice> : null}

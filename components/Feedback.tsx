@@ -53,7 +53,7 @@ export default function FeedbackModal({
     <div className="modal-back" role="dialog" aria-modal="true" aria-labelledby="fbt">
       <div className="modal stack">
         <h2 id="fbt">Did this chat help?</h2>
-        <p className="muted">Your answer helps make DIVAE better. It takes 10 seconds, and it is optional.</p>
+        <p className="muted">Your answer helps make Divae better. It takes 10 seconds, and it is optional.</p>
         {error ? <Notice kind="error">{error}</Notice> : null}
 
         <div className="chips" role="radiogroup" aria-label="Did it help">

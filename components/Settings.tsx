@@ -56,12 +56,12 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
             ))}
           </select>
           <p className="small muted" style={{ marginTop: "0.4rem" }}>
-            You can write to DIVAE in any of these languages, or mix them. Screens stay in English. Voice works best in Chrome.
+            You can write to Divae in any of these languages, or mix them. Screens stay in English. Voice works best in Chrome.
           </p>
         </div>
 
         <label className="toggle" htmlFor="voice">
-          <input id="voice" type="checkbox" checked={profile.voice_enabled} disabled={busy} onChange={(e) => save({ voice_enabled: e.target.checked }, e.target.checked ? "DIVAE will read replies aloud." : "Replies will no longer be read aloud.")} />
+          <input id="voice" type="checkbox" checked={profile.voice_enabled} disabled={busy} onChange={(e) => save({ voice_enabled: e.target.checked }, e.target.checked ? "Divae will read replies aloud." : "Replies will no longer be read aloud.")} />
           <span>
             <strong>Read replies aloud</strong>
             <br />
@@ -74,7 +74,7 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
           <span>
             <strong>Friendly check-in when I come back after a few days</strong>
             <br />
-            <span className="muted small">Only appears inside the app. DIVAE never sends you messages or notifications.</span>
+            <span className="muted small">Only appears inside the app. Divae never sends you messages or notifications.</span>
           </span>
         </label>
       </div>
@@ -82,6 +82,7 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
       <div className="card">
         <p className="small muted">Signed in as {ctx.email || "your Google account"}</p>
         <div className="row">
+          <button className="btn ghost" onClick={() => ctx.go("/plans")}>Plan</button>
           <button className="btn ghost" onClick={() => ctx.go("/memory")}>Memory &amp; privacy</button>
           <button className="btn ghost" onClick={ctx.signOut}>Sign out</button>
         </div>

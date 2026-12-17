@@ -135,10 +135,10 @@ export default function MemoryPrivacy({ ctx }: { ctx: AppCtx }) {
       <h2 style={{ marginTop: "1.5rem" }}>Your privacy</h2>
       <div className="card">
         <p className="small">Your chats and memories are stored under your account and are only visible to you. We do not sell your information.</p>
-        <p className="small">Usage numbers (like which screens are used) help us improve DIVAE. They never include what you write, and they are linked to a random ID, not your name or email.</p>
-        <p className="small">DIVAE is an AI. It cannot diagnose, treat or give medical advice. For health concerns please see a doctor.</p>
+        <p className="small">Usage numbers (like which screens are used) help us improve Divae. They never include what you write, and they are linked to a random ID, not your name or email.</p>
+        <p className="small">Divae is an AI. It cannot diagnose, treat or give medical advice. For health concerns please see a doctor.</p>
         <p className="small" style={{ marginBottom: 0 }}>
-          If you share something that sounds like you may be in danger, DIVAE will show helpline numbers and keep a private safety note so it can look after you properly.
+          If you share something that sounds like you may be in danger, Divae will show helpline numbers and keep a private safety note so it can look after you properly.
         </p>
       </div>
 
