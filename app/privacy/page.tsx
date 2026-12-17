@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, HELPLINES, PROJECT_URL } from "@/lib/config";
+import { CONTACT, HELPLINES } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Privacy policy – Divae",
@@ -119,8 +119,7 @@ export default function PrivacyPage() {
       <p>
         Questions or requests about your information can be sent to{" "}
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or you can call{" "}
-        <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phoneDisplay}</a>. You can also raise them through the project page at{" "}
-        <a href={PROJECT_URL}>github.com/Deepu-4/divae</a>.
+        <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phoneDisplay}</a>.
       </p>
 
       <p style={{ marginTop: "1.5rem" }}>
