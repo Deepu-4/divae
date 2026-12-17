@@ -30,18 +30,6 @@ export async function fetchPlan(): Promise<PlanStatus> {
   return data as PlanStatus;
 }
 
-export async function startTestSubscription(): Promise<PlanStatus> {
-  const { data, error } = await getSupabase().rpc("activate_test_subscription");
-  if (error || !data) fail("Could not start the subscription. Please try again.", error);
-  return data as PlanStatus;
-}
-
-export async function cancelSubscription(): Promise<PlanStatus> {
-  const { data, error } = await getSupabase().rpc("cancel_subscription");
-  if (error || !data) fail("Could not cancel. Please try again.", error);
-  return data as PlanStatus;
-}
-
 export async function deleteAccount(): Promise<void> {
   const { error } = await getSupabase().rpc("delete_my_account");
   if (error) fail("Could not delete your account. Please try again.", error);

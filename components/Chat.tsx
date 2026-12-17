@@ -465,7 +465,9 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
       plan.state === "trial_ended"
         ? "Your 7-day free trial has ended. Your chats and memories are safe, and you can still read or delete them any time. To keep talking, take a look at the plan."
         : plan.state === "cancelled"
-          ? "Your subscription is cancelled. Your chats and memories are safe. You can restart any time."
+          ? "Your subscription has ended. Your chats and memories are safe. You can restart any time."
+          : plan.block_reason === "monthly_limit"
+            ? "You have used all the messages in this month's plan. Your chats and memories are safe. You can add extra messages or change your plan, or your allowance starts fresh at your next renewal."
           : "That is all the messages for today. I'll be here tomorrow. You can also see the plan if you would like to talk more each day.";
     blockedCard = (
       <div className="card warm">
@@ -479,10 +481,20 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
     );
   }
 
+  // Monthly allowance notices (80% and 100%). Shown beside the composer, never inside or over a reply.
+  const mLimit = plan?.state === "subscribed" ? plan.monthly_limit || 0 : 0;
+  const mUsed = plan?.monthly_used || 0;
+  const monthNote =
+    mLimit > 0 && mUsed >= mLimit
+      ? "You have used all of this month's messages."
+      : mLimit > 0 && mUsed >= Math.ceil(mLimit * 0.8)
+        ? `You have used 80% of this month's messages (${Math.max(mLimit - mUsed, 0)} left).`
+        : "";
   const lowNote =
-    plan && plan.allowed && !plan.wrap_up && plan.daily_limit > 0 && plan.remaining > 0 && plan.remaining <= 5
+    monthNote ||
+    (plan && plan.allowed && !plan.wrap_up && plan.daily_limit > 0 && plan.remaining > 0 && plan.remaining <= 5
       ? `${plan.remaining} message${plan.remaining === 1 ? "" : "s"} left for today.`
-      : "";
+      : "");
 
   return (
     <div className="chatwrap">
@@ -583,7 +595,11 @@ export default function Chat({ ctx, chatId: routeChatId }: { ctx: AppCtx; chatId
       ) : canChat ? (
         <div className="composer">
           {plan?.wrap_up ? (
-            <p className="small muted">You have reached today&apos;s messages. I&apos;ll close our chat gently.</p>
+            <p className="small muted">
+              {plan.block_reason === "monthly_limit" || (plan.monthly_remaining === 0 && !plan.credits_remaining)
+                ? "You have reached this month's messages. I'll close our chat gently."
+                : "You have reached today's messages. I'll close our chat gently."}
+            </p>
           ) : null}
           <div className="tools">
             <textarea

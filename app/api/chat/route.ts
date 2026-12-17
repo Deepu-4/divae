@@ -180,7 +180,7 @@ export async function POST(req: Request) {
   if (planErr || !planData) return json({ error: "could_not_check_plan" }, 500);
   const plan = planData as PlanStatus;
   if (!plan.allowed) {
-    const reason = plan.state === "trial_ended" ? "trial_ended" : plan.state === "cancelled" ? "cancelled" : "daily_limit";
+    const reason = plan.block_reason || (plan.state === "trial_ended" ? "trial_ended" : plan.state === "cancelled" ? "cancelled" : "daily_limit");
     return json({ blocked: true, reason, remaining: 0 }, 200);
   }
   const wrapUp = plan.wrap_up;

@@ -14,7 +14,6 @@ import History from "./History";
 import MemoryPrivacy from "./MemoryPrivacy";
 import Settings from "./Settings";
 import Plans from "./Plans";
-import Checkout from "./Checkout";
 
 type Status = "loading" | "signedout" | "loadingdata" | "ready" | "error" | "noconfig";
 
@@ -255,7 +254,7 @@ export default function App() {
       page = <Plans ctx={ctx} />;
       break;
     case "checkout":
-      page = <Checkout ctx={ctx} />;
+      page = <Plans ctx={ctx} />;
       break;
     default: {
       const chatId = parts[1] || "";

@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LANGUAGES, MAX_NAME_CHARS } from "@/lib/config";
 import type { LanguageCode } from "@/lib/types";
 import type { AppCtx } from "./ctx";
 import { Notice } from "./ui";
+import { statusOf } from "./Plans";
+import { dateText, fetchCatalog, rupees } from "@/lib/billing-client";
 
 export default function Settings({ ctx }: { ctx: AppCtx }) {
   const { profile } = ctx;
@@ -11,6 +13,13 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [hasPacks, setHasPacks] = useState(false);
+  useEffect(() => {
+    void fetchCatalog().then((c) => setHasPacks(c.packs.length > 0)).catch(() => {});
+    void ctx.refreshPlan();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const plan = ctx.plan;
 
   async function save(patch: Parameters<AppCtx["saveProfile"]>[0], okText: string) {
     setError("");
@@ -82,11 +91,46 @@ export default function Settings({ ctx }: { ctx: AppCtx }) {
         </label>
       </div>
 
+      <h2 className="sec-title">My subscription</h2>
+      <div className="card stack">
+        {plan ? (
+          <>
+            <div className="row between">
+              <span className={`badge sub-badge ${statusOf(plan).tone}`}>{statusOf(plan).label}</span>
+              {plan.state === "subscribed" && plan.price_paise ? <strong>{rupees(plan.price_paise)} / month</strong> : null}
+            </div>
+            {plan.state === "subscribed" ? (
+              <>
+                <p style={{ margin: 0 }}>
+                  <strong>{plan.plan_name}</strong> plan. {plan.monthly_used ?? 0} of {plan.monthly_limit} messages used this month ({plan.monthly_remaining} left). Today {plan.used_today} of {plan.daily_limit}.
+                </p>
+                <p className="small muted" style={{ margin: 0 }}>
+                  {plan.cancel_at_cycle_end ? `Access ends on ${dateText(plan.period_end)}.` : `Next renewal: ${dateText(plan.period_end)}.`}
+                  {(plan.credits_remaining || 0) > 0 ? ` Extra messages left: ${plan.credits_remaining}.` : ""}
+                </p>
+              </>
+            ) : plan.state === "trial" ? (
+              <p style={{ margin: 0 }}>
+                Free trial until {dateText(plan.trial_ends_at)}. Today you have used {plan.used_today} of {plan.daily_limit} messages.
+              </p>
+            ) : (
+              <p style={{ margin: 0 }}>{plan.state === "trial_ended" ? "Your free trial has ended." : "Your plan has ended."} Choose a plan to keep talking.</p>
+            )}
+            <div className="row">
+              <button className="btn" onClick={() => ctx.go("/plans")}>{plan.state === "subscribed" ? "Upgrade plan" : "Choose a plan"}</button>
+              {plan.state === "subscribed" && hasPacks ? <button className="btn secondary" onClick={() => ctx.go("/plans")}>Buy extra credits</button> : null}
+              <button className="btn ghost" onClick={() => ctx.go("/plans")}>Payment history &amp; manage</button>
+            </div>
+          </>
+        ) : (
+          <p className="small muted">Loading your plan…</p>
+        )}
+      </div>
+
       <h2 className="sec-title">Account</h2>
       <div className="card">
         <p className="small muted">Signed in as {ctx.email || "your Google account"}</p>
         <div className="row">
-          <button className="btn ghost" onClick={() => ctx.go("/plans")}>Plan</button>
           <button className="btn ghost" onClick={() => ctx.go("/memory")}>Memory &amp; privacy</button>
           <button className="btn ghost" onClick={ctx.signOut}>Sign out</button>
         </div>

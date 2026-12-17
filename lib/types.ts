@@ -56,6 +56,56 @@ export interface PlanStatus {
   grace: number;
   allowed: boolean;
   wrap_up: boolean;
+  /** "active" | "pending" | "halted" | "cancelled" | "expired" | null. Only meaningful for paid plans. */
+  sub_status?: string | null;
+  plan_code?: string | null;
+  plan_name?: string | null;
+  price_paise?: number | null;
+  monthly_limit?: number | null;
+  monthly_used?: number | null;
+  monthly_remaining?: number | null;
+  credits_remaining?: number;
+  credits_expire_at?: string | null;
+  period_start?: string | null;
+  period_end?: string | null;
+  cancel_at_cycle_end?: boolean;
+  pending_plan_code?: string | null;
+  pending_start_at?: string | null;
+  payment_issue?: boolean;
+  block_reason?: "trial_ended" | "cancelled" | "daily_limit" | "monthly_limit" | null;
+}
+
+/** A plan you can buy (from the billing_plans table). */
+export interface BillingPlan {
+  code: string;
+  name: string;
+  price_paise: number;
+  monthly_messages: number;
+  daily_messages: number;
+  benefits: string[];
+  razorpay_plan_id?: string | null;
+  sort: number;
+}
+
+/** A one-time top-up pack (from the credit_packs table). */
+export interface CreditPack {
+  code: string;
+  name: string;
+  price_paise: number;
+  messages: number;
+  valid_days: number;
+  sort: number;
+}
+
+export interface PaymentRecord {
+  id: string;
+  kind: "subscription" | "topup";
+  amount_paise: number;
+  status: "paid" | "refunded";
+  method: string | null;
+  description: string;
+  receipt_no: string;
+  created_at: string;
 }
 
 /** What the chat API sends back. */
@@ -67,7 +117,7 @@ export interface ChatApiResponse {
   kind?: MessageKind;
   concern?: Concern;
   blocked?: boolean;
-  reason?: "trial_ended" | "cancelled" | "daily_limit";
+  reason?: "trial_ended" | "cancelled" | "daily_limit" | "monthly_limit";
   remaining?: number | null;
   wrapUp?: boolean;
   healthNote?: boolean;

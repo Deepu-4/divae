@@ -6,8 +6,6 @@ export const TAGLINE_SUB = "Your companion. Your space. Your world.";
 
 // Display text only. The real plan rules (trial length, daily limits) live in
 // supabase/schema.sql so they cannot be changed from the browser.
-export const PLAN_NAME = "Divae Monthly";
-export const PLAN_PRICE_LABEL = "Price to be announced";
 export const TRIAL_DAYS_LABEL = 7;
 
 export const MAX_MESSAGE_CHARS = 4000;

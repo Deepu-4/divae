@@ -47,6 +47,8 @@ export type EventName =
   | "Subscribe Clicked"
   | "Subscription Activated"
   | "Subscription Cancelled"
+  | "Payment Failed"
+  | "Topup Clicked"
   | "Limit Reached"
   | "Memory Forgotten"
   | "History Deleted"
