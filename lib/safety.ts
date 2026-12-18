@@ -36,6 +36,12 @@ const LATIN: { concern: Concern; re: RegExp }[] = [
         "khud\\s+ko\\s+khatam",
         "aatmahatya",
         "atmahatya",
+        // Telugu written in English letters
+        "(?:chachi|chani)\\s*pova(?:li|lani)",
+        "(?:bat(?:h)?aka|brat(?:h)?aka)lani\\s+ledu",
+        // Kannada written in English letters
+        "saa?ya\\s*bek",
+        "baduk(?:alu|uvudu)\\s+ishta\\s+illa",
       ].join("|"),
       "i"
     ),
@@ -54,6 +60,9 @@ const LATIN: { concern: Concern; re: RegExp }[] = [
         "afraid\\s+for\\s+my\\s+life",
         "(?:going|gonna|will)\\s+(?:to\\s+)?kill\\s+me",
         "(?:mujhe|mujhko)\\s+(?:maarta|marta|peet(?:ta)?)\\s+(?:hai|he)",
+        // Telugu and Kannada written in English letters
+        "nannu\\s+kod(?:a|u)t(?:h)?(?:a|u)\\w*",
+        "nannannu\\s+hode?y?ut\\w*",
       ].join("|"),
       "i"
     ),
@@ -95,11 +104,93 @@ const NATIVE: { concern: Concern; words: string[] }[] = [
       "చనిపోవాలని",
       "ಆತ್ಮಹತ್ಯೆ",
       "ಸಾಯಬೇಕು",
+      // Telugu: wants to die / does not want to live / harm herself
+      "చచ్చిపోవాలని",
+      "చనిపోవాలి",
+      "బతకాలని లేదు",
+      "బ్రతకాలని లేదు",
+      "జీవించాలని లేదు",
+      "నన్ను నేను చంపుకో",
+      "ప్రాణం తీసుకో",
+      "నన్ను నేను గాయపరచుకో",
+      // Kannada: wants to die / does not want to live / harm herself
+      "ಸಾಯಬೇಕೆಂ",
+      "ಸಾಯಬೇಕೆನಿ",
+      "ಸಾಯಲು ಬಯಸ",
+      "ಸತ್ತು ಹೋಗಬೇಕು",
+      "ಬದುಕಲು ಇಷ್ಟವಿಲ್ಲ",
+      "ಬದುಕುವ ಆಸೆ ಇಲ್ಲ",
+      "ನನ್ನನ್ನು ನಾನೇ ಕೊಂದು",
+      "ಪ್ರಾಣ ತೆಗೆದುಕೊಳ್ಳ",
+      "ನನಗೆ ನಾನೇ ಹಾನಿ",
+      // Hindi: wants to die / does not want to live
+      "मर जाऊं",
+      "मर जाऊँ",
+      "मरने का मन",
+      "जीने का मन नहीं",
+      "जीने की इच्छा नहीं",
+      "जान दे दूं",
+      "खुद को मार",
     ],
   },
   {
     concern: "abuse",
-    words: ["घरेलू हिंसा", "मुझे मारता", "मुझे पीटता", "यौन शोषण"],
+    words: [
+      "घरेलू हिंसा",
+      "मुझे मारता",
+      "मुझे पीटता",
+      "यौन शोषण",
+      // Hindi: more abuse phrasing
+      "मुझे मारती",
+      "मुझे मारते",
+      "मुझे पीटते",
+      "यौन उत्पीड़न",
+      "बलात्कार",
+      "जान से मार",
+      "जान का खतरा",
+      // Telugu: domestic violence / he beats me / sexual assault or harassment
+      "గృహ హింస",
+      "నన్ను కొడతాడు",
+      "నన్ను కొడతారు",
+      "నన్ను కొడుతున్నాడు",
+      "నన్ను కొడుతున్నారు",
+      "లైంగిక వేధింపు",
+      "లైంగిక దాడి",
+      "అత్యాచారం",
+      "ప్రాణ భయం",
+      // Kannada: domestic violence / he beats me / sexual assault or harassment
+      "ಗೃಹ ಹಿಂಸೆ",
+      "ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಾನೆ",
+      "ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಾರೆ",
+      "ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಿದ್ದಾನೆ",
+      "ಲೈಂಗಿಕ ಕಿರುಕುಳ",
+      "ಲೈಂಗಿಕ ದೌರ್ಜನ್ಯ",
+      "ಅತ್ಯಾಚಾರ",
+      "ಪ್ರಾಣ ಭಯ",
+    ],
+  },
+  {
+    concern: "danger",
+    words: [
+      // Hindi: cannot breathe / heart attack / chest pain / bleeding / being followed
+      "सांस नहीं ले पा",
+      "साँस नहीं ले पा",
+      "दिल का दौरा पड़",
+      "सीने में दर्द",
+      "खून नहीं रुक",
+      "मेरा पीछा कर",
+      // Telugu
+      "ఊపిరి ఆడటం లేదు",
+      "ఊపిరి ఆడట్లేదు",
+      "ఛాతీలో నొప్పి",
+      "గుండెపోటు",
+      "రక్తస్రావం ఆగడం లేదు",
+      // Kannada
+      "ಉಸಿರಾಡಲು ಆಗುತ್ತಿಲ್ಲ",
+      "ಎದೆ ನೋವು",
+      "ಹೃದಯಾಘಾತ",
+      "ರಕ್ತಸ್ರಾವ ನಿಲ್ಲುತ್ತಿಲ್ಲ",
+    ],
   },
 ];
 

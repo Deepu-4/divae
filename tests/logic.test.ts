@@ -21,6 +21,38 @@ describe("safety", () => {
     expect(detectConcern("ఆత్మహత్య ఆలోచనలు")).toBe("self_harm");
     expect(detectConcern("ಆತ್ಮಹತ್ಯೆ")).toBe("self_harm");
   });
+  it("catches more Telugu and Kannada self-harm phrasing", () => {
+    expect(detectConcern("నాకు చచ్చిపోవాలని ఉంది")).toBe("self_harm");
+    expect(detectConcern("నాకు బతకాలని లేదు")).toBe("self_harm");
+    expect(detectConcern("నన్ను నేను గాయపరచుకోవాలని ఉంది")).toBe("self_harm");
+    expect(detectConcern("ನನಗೆ ಸಾಯಬೇಕೆಂದು ಅನಿಸುತ್ತಿದೆ")).toBe("self_harm");
+    expect(detectConcern("ನನಗೆ ಬದುಕಲು ಇಷ್ಟವಿಲ್ಲ")).toBe("self_harm");
+    expect(detectConcern("ನನ್ನನ್ನು ನಾನೇ ಕೊಂದುಕೊಳ್ಳಬೇಕು")).toBe("self_harm");
+  });
+  it("catches Telugu and Kannada abuse phrasing", () => {
+    expect(detectConcern("నా భర్త నన్ను కొడతాడు")).toBe("abuse");
+    expect(detectConcern("గృహ హింస జరుగుతోంది")).toBe("abuse");
+    expect(detectConcern("ನನ್ನ ಗಂಡ ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಾನೆ")).toBe("abuse");
+    expect(detectConcern("ಲೈಂಗಿಕ ಕಿರುಕುಳ ನಡೆಯುತ್ತಿದೆ")).toBe("abuse");
+  });
+  it("does not trigger on everyday Telugu and Kannada talk", () => {
+    expect(detectConcern("ఈ రోజు ఆఫీసులో పని చాలా ఎక్కువగా ఉంది")).toBeNull();
+    expect(detectConcern("ಇಂದು ಆಫೀಸಿನಲ್ಲಿ ತುಂಬಾ ಕೆಲಸ ಇತ್ತು")).toBeNull();
+  });
+  it("catches Telugu and Kannada typed in English letters", () => {
+    expect(detectConcern("naku chachipovalani undi")).toBe("self_harm");
+    expect(detectConcern("naku bathakalani ledu")).toBe("self_harm");
+    expect(detectConcern("nange sayabekannisutte")).toBe("self_harm");
+    expect(detectConcern("naa husband nannu kodatadu")).toBe("abuse");
+    expect(detectConcern("nanna gandana nannannu hodeyuttare")).toBe("abuse");
+  });
+  it("catches more Hindi phrasing and native-script danger", () => {
+    expect(detectConcern("मुझे जीने का मन नहीं है")).toBe("self_harm");
+    expect(detectConcern("वो मुझे मारते हैं")).toBe("abuse");
+    expect(detectConcern("मैं सांस नहीं ले पा रही")).toBe("danger");
+    expect(detectConcern("ఊపిరి ఆడటం లేదు")).toBe("danger");
+    expect(detectConcern("ನನಗೆ ಎದೆ ನೋವು ಬರುತ್ತಿದೆ")).toBe("danger");
+  });
   it("catches abuse and danger", () => {
     expect(detectConcern("my husband hits me")).toBe("abuse");
     expect(detectConcern("I took too many pills")).toBe("danger");
